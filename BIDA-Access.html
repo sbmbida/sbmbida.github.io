@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://sxuuwxrbukqpolqvjusi.supabase.co; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>BIDA | Carry marks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102848;background:#f3f6fa;font:16px/1.55 system-ui,sans-serif}header{background:#071b3c;color:white;border-bottom:4px solid #97d451}main,.wrap{width:min(1080px,90%);margin:auto}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}nav{padding:24px 0;border-bottom:1px solid #ffffff25}nav b{font-size:23px;letter-spacing:1px}small{font-size:12px;font-weight:700;letter-spacing:1.6px}nav small{color:#bce67e}h1{font-size:clamp(32px,5vw,54px);line-height:1.12;margin:38px 0 8px;letter-spacing:-1.5px}header p{margin:0;color:#c7d6e9;padding-bottom:46px}main{padding:32px 0}section{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}article{background:white;border:1px solid #dfe7f0;border-radius:18px;padding:clamp(20px,3vw,34px);box-shadow:0 8px 24px #17355306}h2{font-size:22px;margin:0 0 18px}p,footer{color:#50647d}.row{padding:17px 0;border-bottom:1px solid #e5edf5}.row:last-child{border:0;padding-bottom:0}strong{color:#006da9}.bar{width:86px;height:7px;background:#e6eff8;border-radius:8px;display:inline-block;margin-right:14px;vertical-align:middle}.bar:before{content:"";display:block;width:50%;height:100%;background:#007dc5;border-radius:8px}.full:before{width:100%}article small{color:#006594}a{display:block;padding:13px;background:#006aa5;text-align:center;color:white;text-decoration:none;border-radius:10px;font-weight:bold}a:hover{background:#064c79}footer{font-size:13px;margin-top:24px}#status{background:#fff4d8;color:#784700;border-radius:9px;padding:12px 16px;font-size:14px}[hidden]{display:none!important}@media(max-width:760px){section{grid-template-columns:1fr}.bar{width:46px}nav small{font-size:10px}}
+</style>
+<header><div class="wrap"><nav><b>BIDA</b><small>BPMNK2033 &nbsp; / &nbsp; A261</small></nav><h1>Carry marks</h1><p>Business Intelligence &amp; Data Analytics &nbsp; · &nbsp; Groups C and D</p></div></header>
+<main><style>button,input,select{font:inherit;padding:10px;border-radius:8px;border:1px solid #bccdde;max-width:100%}button{background:#056798;color:white;cursor:pointer}button:disabled{opacity:.5}input[type=number]{width:85px}label{display:block;margin:14px 0}label input{display:block;width:100%}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}td,th{padding:9px;border-bottom:1px solid #dde6ef}#authBox{max-width:450px;margin:auto}#report{overflow:auto}#msg{color:#92400e} @media print{button,select,#q,footer{display:none}article{padding:0}body{background:white}header{color:black;background:white}tr{break-inside:avoid}}</style>
+<article id="authBox"><small>PRIVATE ACCESS</small><h2>Sign in to BIDA</h2><form id="auth"><label>Registered email<input type=email autocomplete=username required id="mail"></label><label>BIDA password<input type=password autocomplete=current-password required id="pw"></label><button>Sign in</button></form><p>Use only your separate BIDA password. Never enter your university or email password here.</p></article>
+<p role="alert" id="msg"></p><article hidden id="desk"><nav><b id="title"></b><button id="logout">Sign out</button></nav><div hidden id="tools"><p><select id="section"><option value="">Both groups</option><option value="C">Group C</option><option value="D">Group D</option></select> <input placeholder="Name or matric" id="q"> <select id="part"><option value="project">Individual project</option><option value="quiz1">Quiz 1</option><option value="quiz2">Quiz 2</option></select> <button id="print">Print / PDF</button></p><p>Save each score before release. Saving a change withdraws the previous result.</p></div><div id="report"></div></article><footer>Session ends after 15 minutes of inactivity. Sign out before leaving a shared device.</footer></main>
+<script>
+'use strict';
+if(location.protocol!=='file:'){document.getElementById('authBox').textContent='Download this application and open the saved file to continue.';throw Error('Local use only')}
+const $=id=>document.getElementById(id),base='https://sxuuwxrbukqpolqvjusi.supabase.co',key='sb_publishable_qbsC_PPIOmVuMXl4sN58gw_QiPY16Et',parts={project:'Individual project',quiz1:'Quiz 1',quiz2:'Quiz 2'},max=k=>k==='project'?20:10;
+let token='',people=[],marks=[],timer,generation=0;
+function clearSession(){generation++;token='';people=[];marks=[];clearTimeout(timer);$('auth').reset();$('desk').hidden=true;$('tools').hidden=true;$('report').replaceChildren();$('authBox').hidden=false;$('msg').textContent='';$('q').value='';$('title').textContent=''}
+async function api(path,body,prefer){
+ const g=generation,headers={apikey:key,'Content-Type':'application/json'};
+ if(token)headers.Authorization='Bearer '+token;
+ if(prefer)headers.Prefer=prefer;
+ const r=await fetch(base+path,{method:body===undefined?'GET':'POST',headers,body:JSON.stringify(body),cache:'no-store',credentials:'omit',redirect:'error'});
+ const raw=await r.text();if(g!==generation)throw Error('Session closed.');
+ if(!r.ok){if(r.status===401)clearSession();throw Error(path.includes('/token')?'Sign-in failed. Check your registered BIDA credentials.':'Request failed. Sign in again or contact your lecturer.')}
+ return raw?JSON.parse(raw):null
+}
+function logout(){if(token)api('/auth/v1/logout?scope=local',{}).catch(()=>{});clearSession()}
+$('logout').onclick=logout;
+function reset(){clearTimeout(timer);if(token)timer=setTimeout(logout,900000)}
+document.onkeydown=document.onclick=reset;
+window.onpagehide=logout;
+function el(t,s){const x=document.createElement(t);x.textContent=s;return x}
+function results(rows){
+ const box=$('report');box.replaceChildren();
+ if(!rows.length){box.append(el('p','No marks have been released for this account.'));return}
+ let sum=0;for(const [k,name] of Object.entries(parts)){const r=rows.find(x=>x.component===k),line=el('div',name);line.className='row';line.append(el('strong',r?Number(r.mark).toFixed(2)+' / '+max(k):'Pending'));box.append(line);if(r)sum+=Number(r.mark)}
+ if(rows.length===3)box.append(el('h2','Total '+sum.toFixed(2)+' / 40'))
+}
+function draw(){
+ const k=$('part').value,g=$('section').value,q=$('q').value.toLowerCase().trim(),visible=people.filter(p=>(!g||p.section===g)&&(p.matric+' '+p.student_name).toLowerCase().includes(q));
+ const box=$('report'),table=el('table',''),head=table.insertRow();for(const h of ['#','Student','Group','Mark / '+max(k),'Status','Actions'])head.append(el('th',h));
+ let done=0,sum=0;
+ for(const [i,p] of visible.entries()){
+ const m=marks.find(x=>x.matric===p.matric&&x.assessment===k),tr=table.insertRow();
+ if(m){done++;sum+=Number(m.score)}
+ tr.insertCell().textContent=i+1;const name=tr.insertCell();name.textContent=p.student_name+' · '+p.matric;if(p.review_note&&k==='project')name.append(el('strong',' • Review'));
+ tr.insertCell().textContent=p.section;
+ const input=el('input','');Object.assign(input,{type:'number',min:'0',max:String(max(k)),step:'0.01',required:true,value:m?.score??''});tr.insertCell().append(input);
+ tr.insertCell().textContent=m?.released?'Released':m?'Draft':'Pending';
+ const cell=tr.insertCell(),save=el('button','Save'),release=el('button',m?.released?'Withdraw':'Release');cell.append(save,' ',release);
+ release.disabled=!m||(!m.released&&!p.account);
+ async function change(toggle){
+ if(!input.reportValidity())return;
+ if(toggle&&Number(input.value)!==Number(m.score)){alert('Save your change first.');return}
+ const next=toggle?!m.released:false;
+ if(!confirm((toggle?release.textContent:'Save as draft')+' · '+p.student_name+' · '+parts[k]+' · '+input.value+'?'))return;
+ const a={matric:p.matric,assessment:k,score:Number(input.value),released:next};
+ save.disabled=release.disabled=true;
+ try{const data=await api('/rest/v1/bida_scores?on_conflict=matric,assessment',[a],'resolution=merge-duplicates,return=representation');if(data.length!==1)throw Error('Unable to confirm save.');if(m)Object.assign(m,data[0]);else marks.push(data[0]);$('msg').textContent='';draw()}catch(e){$('msg').textContent=e.message;if(token)draw()}
+ }
+ save.onclick=()=>change(false);release.onclick=()=>change(true)
+ }
+ box.replaceChildren(el('p',visible.length+' students · '+done+' scored · Mean '+(done?(sum/done).toFixed(2):'—')),table)
+}
+for(const id of ['section','part','q'])$(id).oninput=draw;$('print').onclick=()=>window.print();
+$('auth').onsubmit=async ev=>{
+ ev.preventDefault();const btn=ev.target.querySelector('button');btn.disabled=true;$('msg').textContent='';
+ try{
+ const session=await api('/auth/v1/token?grant_type=password',{email:$('mail').value.trim(),password:$('pw').value});$('pw').value='';token=session.access_token;reset();
+ const staff=await api('/rest/v1/bida_staff?select=id');
+ if(staff.length===1){
+ [people,marks]=await Promise.all([api('/rest/v1/bida_roster?select=matric,student_name,section,review_note,account&order=student_name'),api('/rest/v1/bida_scores?select=matric,assessment,score,released')]);
+ $('title').textContent='Lecturer dashboard';$('tools').hidden=false;draw()
+ }else{$('title').textContent='My marks';results(await api('/rest/v1/rpc/bida_my_results',{}))}
+ $('authBox').hidden=true;$('desk').hidden=false
+ }catch(e){clearSession();$('msg').textContent=e.message}finally{btn.disabled=false}
+};
+</script></html>
