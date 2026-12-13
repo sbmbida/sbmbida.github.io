@@ -1,26 +1,23 @@
-<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://sxuuwxrbukqpolqvjusi.supabase.co; script-src 'sha256-pdFqyy+5MOl/uUIHI1PSK4CsV17qIK/lqQQPRRl1wL8='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>BIDA | Carry marks</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://sxuuwxrbukqpolqvjusi.supabase.co; script-src 'sha256-oK8R3fKYcsUb1v7gXa5fY3QDardSmSYyfnt8ECldpmA='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Teaching dashboard | Carry marks</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#102848;background:#f3f6fa;font:16px/1.55 system-ui,sans-serif}nav{flex-wrap:wrap}header{background:#071b3c;color:white;border-bottom:4px solid #97d451}main,.wrap{width:min(1080px,90%);margin:auto}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}nav{padding:24px 0;border-bottom:1px solid #ffffff25}nav b{font-size:23px;letter-spacing:1px}small{font-size:12px;font-weight:700;letter-spacing:1.6px}nav small{color:#bce67e}h1{font-size:clamp(32px,5vw,54px);line-height:1.12;margin:38px 0 8px;letter-spacing:-1.5px}header p{margin:0;color:#c7d6e9;padding-bottom:46px}main{padding:32px 0}section{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}article{background:white;border:1px solid #dfe7f0;border-radius:18px;padding:clamp(20px,3vw,34px);box-shadow:0 8px 24px #17355306}h2{font-size:22px;margin:0 0 18px}p,footer{color:#50647d}.row{padding:17px 0;border-bottom:1px solid #e5edf5}.row:last-child{border:0;padding-bottom:0}strong{color:#006da9}.bar{width:86px;height:7px;background:#e6eff8;border-radius:8px;display:inline-block;margin-right:14px;vertical-align:middle}.bar:before{content:"";display:block;width:50%;height:100%;background:#007dc5;border-radius:8px}.full:before{width:100%}article small{color:#006594}a{display:block;padding:13px;background:#006aa5;text-align:center;color:white;text-decoration:none;border-radius:10px;font-weight:bold}a:hover{background:#064c79}footer{font-size:13px;margin-top:24px}#status{background:#fff4d8;color:#784700;border-radius:9px;padding:12px 16px;font-size:14px}[hidden]{display:none!important}@media(max-width:760px){section{grid-template-columns:1fr}.bar{width:46px}nav small{font-size:10px}}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#122948;font:15px/1.55 system-ui,sans-serif}header{background:#071b3c;color:white;border-bottom:4px solid #95cd48;padding:22px 5%}main{width:min(1180px,92%);margin:30px auto}nav,.row,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav,.row{justify-content:space-between}small{font-weight:700;color:#146580;letter-spacing:1px}header small{color:#b2e975}h1,h2,h3,p{margin:6px 0 15px}h1{font-size:clamp(24px,3vw,34px)}h2{font-size:21px}p,footer{color:#526780}button,input,select,textarea{font:inherit;padding:10px 13px;border:1px solid #c8d5e5;border-radius:8px;background:white;color:#12375f;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{background:#edf6ff}.primary{background:#006da6;color:white;border-color:transparent}.primary:hover{background:#065686}button:disabled{opacity:.48;cursor:default}article,.panel{background:#fff;border:1px solid #dee6ee;border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 5px 16px #152b4805}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin:16px 0}.grid article{margin:0;display:flex;flex-direction:column;align-items:start}.grid article .line{margin-top:auto}.tag{font-size:13px;color:#116356;background:#e1f6ef;padding:5px 10px;border-radius:6px}.muted{color:#5c6d82;background:#edf1f7}label{display:block;font-weight:600;margin:10px 0}label input,label textarea{display:block;margin-top:5px;width:100%;font-weight:400}#authBox{max-width:465px;margin:8vh auto;padding:32px}#msg{position:sticky;top:0;background:#fff0cb;color:#793c00;z-index:3}#msg:not(:empty){padding:12px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:11px 8px;border-bottom:1px solid #e7edf5}th{background:#edf3f8}input[type=number]{width:95px}.scroll{overflow:auto}details{margin:15px 0}summary{cursor:pointer;font-weight:650;color:#006da6}.component{margin:8px 0}.component input:first-child{flex:1}footer{margin:25px 0;font-size:13px}.row{border-bottom:1px solid #e3ebf2;padding:12px 0}[hidden]{display:none!important} @media print{header,button,details,footer,.noPrint,#msg,select,#q{display:none!important}main{width:100%;margin:0}.scroll{overflow:visible}article{padding:0;border:0}td,th{padding:4px}input{border:0;padding:0}tr{break-inside:avoid}}
 </style>
-<header><div class="wrap"><nav><b>BIDA</b><small>BPMNK2033 &nbsp; / &nbsp; A261</small></nav><h1>Carry marks</h1><p>Business Intelligence &amp; Data Analytics &nbsp; · &nbsp; Groups C and D</p></div></header>
-<main><style>button,input,select{font:inherit;padding:10px;border-radius:8px;border:1px solid #bccdde;max-width:100%}button{background:#056798;color:white;cursor:pointer}button:disabled{opacity:.5}input[type=number]{width:85px}label{display:block;margin:14px 0}label input{display:block;width:100%}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}td,th{padding:9px;border-bottom:1px solid #dde6ef}#authBox{max-width:450px;margin:auto}#report{overflow:auto}#msg{color:#92400e} @media print{button,select,#q,footer{display:none}article{padding:0}body{background:white}header{color:black;background:white}tr{break-inside:avoid}}</style>
-<article id="authBox"><small>PRIVATE ACCESS</small><h2>Sign in to BIDA</h2><form id="auth"><label>Registered email<input type=email autocomplete=username required id="mail"></label><label>BIDA password<input type=password autocomplete=current-password required id="pw"></label><button>Sign in</button></form><p>Sign in with your BIDA account. Records load directly from Supabase. Never enter your university or email password here.</p></article>
-<p role="alert" id="msg"></p><article hidden id="desk"><nav><b id="title"></b><button id="refresh">Refresh data</button><button id="logout">Sign out</button></nav><p id="sync" role="status"></p><div hidden id="tools"><p><select id="section"><option value="">Both groups</option><option value="C">Group C</option><option value="D">Group D</option></select> <input placeholder="Name or matric" id="q"> <select id="part"><option value="project">Individual project</option><option value="quiz1">Quiz 1</option><option value="quiz2">Quiz 2</option></select> <button id="print">Print / PDF</button></p><p>Save each score before release. Saving a change withdraws the previous result.</p></div><div id="report"></div></article><footer>Session ends after 15 minutes of inactivity. Sign out before leaving a shared device.</footer></main>
-<script>
+<header><nav><div><small>UNIVERSITI UTARA MALAYSIA</small><div style="font-size:23px;font-weight:700">Carry Marks</div></div><div id="bar" class="line" hidden><button id="home">All subjects</button><button id="refresh">Refresh data</button><button id="logout">Sign out</button></div></nav></header>
+<main><div role="alert" id="msg"></div><article id="authBox"><small>LECTURER &amp; STUDENT ACCESS</small><h1>Sign in</h1><form id="auth"><label>Registered email<input id="mail" type="email" autocomplete="username" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" required></label><button class="primary">Sign in</button></form><p>Existing BIDA accounts work here. Use your carry marks password only.</p></article><div id="desk" hidden></div><footer>Private academic records · Automatic sign-out after 15 minutes of inactivity</footer></main><script>
+
 'use strict';
 
-const $=id=>document.getElementById(id),base='https://sxuuwxrbukqpolqvjusi.supabase.co',key='sb_publishable_qbsC_PPIOmVuMXl4sN58gw_QiPY16Et',parts={project:'Individual project',quiz1:'Quiz 1',quiz2:'Quiz 2'},max=k=>k==='project'?20:10;
+const $=id=>document.getElementById(id),base='https://sxuuwxrbukqpolqvjusi.supabase.co',key='sb_publishable_qbsC_PPIOmVuMXl4sN58gw_QiPY16Et';
 let token='',people=[],marks=[],timer,generation=0;
-function clearSession(){$('part').value='project';$('section').value='';$('sync').textContent='';generation++;token='';people=[];marks=[];clearTimeout(timer);$('auth').reset();$('desk').hidden=true;$('tools').hidden=true;$('report').replaceChildren();$('authBox').hidden=false;$('msg').textContent='';$('q').value='';$('title').textContent=''}
-async function api(path,body,prefer){
+async function api(path,body,prefer,method){
  const g=generation,headers={apikey:key,'Content-Type':'application/json'};
  if(token)headers.Authorization='Bearer '+token;
  if(prefer)headers.Prefer=prefer;
- const r=await fetch(base+path,{method:body===undefined?'GET':'POST',headers,body:JSON.stringify(body),cache:'no-store',credentials:'omit',redirect:'error'});
+ const r=await fetch(base+path,{method:method||(body===undefined?'GET':'POST'),headers,body:JSON.stringify(body),cache:'no-store',credentials:'omit',redirect:'error'});
  const raw=await r.text();if(g!==generation)throw Error('Session closed.');
- if(!r.ok){if(r.status===401)clearSession();throw Error(path.includes('/token')?'Sign-in failed. Check your registered BIDA credentials.':'Request failed. Sign in again or contact your lecturer.')}
+ if(!r.ok){if(r.status===401)clearSession();throw Error(path.includes('/token')?'Sign-in failed. Check your registered credentials.':'Unable to save or load this record. Refresh and check for duplicates or an expired session.')}
  return raw?JSON.parse(raw):null
 }
 function logout(){if(token)api('/auth/v1/logout?scope=local',{}).catch(()=>{});clearSession()}
@@ -29,57 +26,132 @@ function reset(){clearTimeout(timer);if(token)timer=setTimeout(logout,900000)}
 document.onkeydown=document.onclick=reset;
 window.onpagehide=logout;
 function el(t,s){const x=document.createElement(t);x.textContent=s;return x}
-function results(rows){
- const box=$('report');box.replaceChildren();
- if(!rows.length){box.append(el('p','No marks have been released for this account.'));return}
- let sum=0;for(const [k,name] of Object.entries(parts)){const r=rows.find(x=>x.component===k),line=el('div',name);line.className='row';line.append(el('strong',r?Number(r.mark).toFixed(2)+' / '+max(k):'Pending'));box.append(line);if(r)sum+=Number(r.mark)}
- if(rows.length===3)box.append(el('h2','Total '+sum.toFixed(2)+' / 40'))
+
+const legacy={id:'pilot',term:'A261',code:'BPMNK2033',title:'Business Intelligence & Data Analytics',programme:'Undergraduate',groups:['C','D'],scheme:[{name:'Individual project',weight:20,key:'project'},{name:'Quiz 1',weight:10,key:'quiz1'},{name:'Quiz 2',weight:10,key:'quiz2'}]};
+const templates=[{code:'BPMNK3143',title:'Research Methodology',programme:'Undergraduate'},{title:'Strategic Management',programme:'Postgraduate'},{programme:'Executive Diploma in Business Management (EDBM)'}];
+let list=[],active=null,staff=false,term='',filter='Active',dirty=false,busy=false;
+const box=$('desk'),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),total=c=>Math.round(100*c.scheme.reduce((a,b)=>a+b.weight,0))/100,opts=a=>a.map(x=>'<option>'+esc(x)+'</option>').join(''),btn=(name,fn,primary=false)=>{let b=el('button',name);b.type='button';b.onclick=fn;if(primary)b.className='primary';return b}, rest=(path,...args)=>api('/rest/v1/'+path,...args);
+function clearSession(){generation++;clearTimeout(timer);token='';list=[];people=[];marks=[];active=null;term='';filter='Active';staff=dirty=false;box.replaceChildren();$('msg').textContent='';$('bar').hidden=box.hidden=true;$('authBox').hidden=false;$('auth').reset()}
+function discard(){return !dirty||confirm('Discard unsaved changes?')}
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}};
+async function work(fn){if(busy)return;busy=true;box.inert=true;$('bar').inert=true;$('msg').textContent='';try{await fn()}catch(e){$('msg').textContent=e.message}finally{busy=false;box.inert=false;$('bar').inert=false}}
+$('auth').onsubmit=e=>{e.preventDefault();work(async()=>{
+ try{let s=await api('/auth/v1/token?grant_type=password',{email:$('mail').value.trim(),password:$('pw').value});token=s.access_token;$('auth').reset();reset();
+ staff=(await rest('bida_staff?select=id')).length===1;await dashboard();$('bar').hidden=box.hidden=false;$('authBox').hidden=true;$('home').hidden=!staff
+ }catch(e){clearSession();throw e}
+})};
+$('home').onclick=()=>discard()&&work(dashboard);
+$('refresh').onclick=()=>discard()&&work(async()=>{if(active){let g=$('group').value,k=$('part').value,q=$('q').value;await courses();await openCourse(list.find(c=>c.id===active.id),g,k,q)}else await dashboard()});
+$('logout').onclick=()=>discard()&&logout();
+async function courses(){list=[legacy,...await rest('teaching_courses?select=*&order=created_at.desc')]}
+async function dashboard(){if(!staff)return studentView();await courses();active=null;dirty=false;people=[];marks=[];renderHome()}
+function renderHome(){
+ box.innerHTML='<nav><h1>My subjects</h1><button class="primary" id="new">+ New offering</button></nav><div class="line"><select id="term"><option value="">All semesters / years</option>'+opts([...new Set(list.map(c=>c.term))])+'</select><select id="filter">'+opts(['Active','Archived','All offerings'])+'</select></div><div id="cards" class="grid"></div><h2>Quick setup</h2><p>Choose a starting point, then enter the assigned semester or year, groups and assessment weights.</p><div class="grid" id="templates"></div>';
+ $('new').onclick=()=>setup({});$('term').value=term;$('filter').value=filter;
+ $('filter').onchange=$('term').onchange=()=>{term=$('term').value;filter=$('filter').value;renderHome()};
+ for(const c of list.filter(c=>(!term||c.term===term)&&(filter==='All offerings'||!!c.archived===(filter==='Archived')))){
+ let card=el('article','');card.innerHTML='<small>'+esc(c.term)+' · '+esc(c.code)+'</small><h2>'+esc(c.title)+'</h2><span class="tag">'+esc(c.programme)+'</span><p>Groups '+esc(c.groups.join(', '))+'<br>'+c.scheme.length+' assessments · '+total(c)+'% carry marks</p>';
+ let line=el('div','');line.className='line';line.append(btn(c.archived?'View archive':'Open gradebook',()=>work(()=>openCourse(c)),true),btn('Copy setup',()=>setup(c)));card.append(line);$('cards').append(card)}
+ if(!$('cards').children.length)$('cards').append(el('p','No subjects match these filters.'));
+ for(let c of templates){let a=el('article','');a.append(el('small',c.code||c.programme.split(' (')[0]),el('h3',c.title||'EDBM annual rotation'),btn('Set up offering',()=>setup(c)));$('templates').append(a)}
+}
+function setup(c){people=[];
+ active=null;dirty=false;box.innerHTML='<article><h1>New offering</h1><p>Use a separate offering for each semester or annual rotation. Copying a setup leaves the roster and marks empty.</p><form id="course"><div class="grid">'+[['termIn','Semester or year','', 'A261 or 2027'],['prog','Programme / level',c.programme,'Postgraduate'],['code','Course code',c.code,'Official code'],['name','Subject title',c.title,'Official title'],['groups','Group labels, separated by commas',c.groups?.join(', '),'A or C, D']].map(([id,l,v,p])=>'<label>'+l+'<input required id="'+id+'" value="'+esc(v)+'" placeholder="'+p+'"></label>').join('')+'</div><h2>Assessment weights</h2><p>Enter each component as a percentage of the course. A 20% project is marked out of 20.</p><div id="scheme"></div><button type="button" id="add">+ Assessment</button><p id="sum"></p><p>Check the weights before creating. The structure is fixed once saved. You can copy it for another semester.</p><button class="primary">Create offering</button></form></article>';
+ const sum=()=>$('sum').textContent='Carry marks · '+Array.from($('scheme').children).reduce((n,d)=>n+Number(d.children[1].value),0).toFixed(2)+'%';
+ function add(p={}){let d=el('div','');d.className='line component';d.innerHTML='<input required placeholder="Assessment name" value="'+esc(p.name)+'"><input aria-label="Weight" required type="number" min="0.01" max="100" step="0.01" value="'+esc(p.weight)+'"> %';d.append(btn('Remove',()=>{d.remove();dirty=true;sum()}));$('scheme').append(d);sum()}
+ (c.scheme||[{}]).forEach(add);$('add').onclick=()=>{dirty=true;add()};$('course').oninput=()=>{dirty=true;sum()};
+ $('course').onsubmit=e=>{e.preventDefault();work(async()=>{
+ const val=id=>$(id).value.trim(),course={term:val('termIn').toUpperCase(),programme:val('prog'),title:val('name'),code:val('code').toUpperCase(),groups:[...new Set(val('groups').split(',').map(x=>x.trim().toUpperCase()).filter(Boolean))],scheme:Array.from($('scheme').children).map(d=>({name:d.children[0].value.trim(),weight:Number(d.children[1].value)}))};
+ if(!course.term||!course.title||!course.code||!course.programme||!course.groups.length||!course.scheme.length||course.scheme.some(p=>!p.name||p.weight<=0)||new Set(course.scheme.map(x=>x.name.toLowerCase())).size!==course.scheme.length||total(course)>100)throw Error('Complete every field, use distinct assessments and keep the total within 100%.');
+ if(list.some(x=>x.code===course.code&&x.term===course.term&&x.programme.toLowerCase()===course.programme.toLowerCase()))throw Error('This offering already exists.');
+ const [created]=await rest('teaching_courses',course,'return=representation');list.push(created);term='';filter='Active';dirty=false;await openCourse(created)
+ })};window.scrollTo(0,0)
+}
+
+async function openCourse(c,g='',k='0',q=''){
+ let roster;
+ if(c.id==='pilot'){
+ const [r,s]=await Promise.all([rest('bida_roster?select=matric,student_name,section,review_note,account&order=student_name'),rest('bida_scores?select=matric,assessment,score,released')]);
+ roster=r.map(p=>({...p,scores:Object.fromEntries(s.filter(x=>x.matric===p.matric).map(x=>[c.scheme.findIndex(y=>y.key===x.assessment),x]))}))
+ }else{
+ roster=[];for(let offset=0;;offset+=500){let page=await rest('teaching_students?course=eq.'+c.id+'&order=student_name,matric&limit=500&offset='+offset);roster.push(...page);if(page.length<500)break}
+ }
+ active=c;people=roster;dirty=false;
+ box.innerHTML='<small>'+esc(c.term)+' · '+esc(c.code)+' · '+esc(c.programme)+'</small><nav><h1>'+esc(c.title)+'</h1><div id="manage" class="line"></div></nav><p>'+c.scheme.map(a=>esc(a.name)+' '+a.weight+'%').join(' · ')+' &nbsp; | &nbsp; Carry marks '+total(c)+'%</p><div id="roster"></div><article><div class="line noPrint"><select id="group"><option value="">All groups</option>'+c.groups.map(x=>'<option value="'+esc(x)+'">Group '+esc(x)+'</option>').join('')+'</select><input id="q" placeholder="Name or matric"><select id="part">'+c.scheme.map((a,i)=>'<option value="'+i+'">'+esc(a.name)+'</option>').join('')+'<option value="all">Total carry marks</option></select><button id="print">Print / PDF</button></div><p id="stats"></p><div class="scroll" id="grid"></div></article><p class="noPrint">Loaded from Supabase · '+new Date().toLocaleTimeString('en-MY',{timeZone:'Asia/Kuala_Lumpur'})+' MYT</p>';
+ $('group').value=g;$('part').value=k;$('q').value=q;
+ $('manage').append(btn('Copy setup',()=>discard()&&setup(c)));
+ if(c.id!=='pilot'){
+ $('manage').append(btn(c.archived?'Reopen':'Archive',()=>work(async()=>{
+ if(!discard()||!confirm((c.archived?'Reopen ':'Archive ')+c.code+' · '+c.term+'? Previously released results remain visible.'))return;
+ await rest('teaching_courses?id=eq.'+c.id,{archived:!c.archived},'return=representation','PATCH');filter=c.archived?'Active':'Archived';await dashboard()
+ })));
+ if(!c.archived){
+ $('roster').innerHTML='<details class="panel"><summary>Add students from Excel</summary><p>Paste three columns without headings, one row per student. Use the exact group labels above.</p><label>Matric number · Full name · Group<textarea id="paste" rows="5"></textarea></label><button id="import">Check and add students</button></details>';
+ $('paste').oninput=()=>{dirty=true};$('import').onclick=()=>work(async()=>{
+ const ids=new Set(people.map(p=>p.matric)),rows=$('paste').value.trim().split(/\r?\n/).map((r,i)=>{
+ const a=r.split('\t').map(x=>x.trim()),[m,n,g]=a;
+ if(a.length!==3||!m||!n||!c.groups.includes(g.toUpperCase())||ids.has(m))throw Error('Check columns, group or duplicate matric at row '+(i+1));
+ ids.add(m);return {course:c.id,matric:m,student_name:n,section:g.toUpperCase()}});
+ if(!confirm('Add '+rows.length+' students to '+c.code+' · '+c.term+'?'))return;
+ await rest('teaching_students',rows,'return=minimal');await openCourse(c)
+ })
+ }}
+ $('print').onclick=()=>window.print();
+ const filterChange=()=>{if(!discard()){$('group').value=g;$('part').value=k;$('q').value=q;return}dirty=false;g=$('group').value;k=$('part').value;q=$('q').value;draw()};
+ $('group').onchange=$('part').onchange=$('q').oninput=filterChange;draw();window.scrollTo(0,0)
+}
+async function patch(p,values){
+ const url='teaching_students?course=eq.'+active.id+'&matric=eq.'+encodeURIComponent('"'+p.matric.replaceAll('\\','\\\\').replaceAll('"','\\"')+'"')+'&version=eq.'+p.version;
+ const rows=await rest(url,{...values,version:p.version+1},'return=representation','PATCH');
+ if(rows.length!==1)throw Error('This record changed. Refresh before editing.');Object.assign(p,rows[0])
 }
 function draw(){
- const k=$('part').value,g=$('section').value,q=$('q').value.toLowerCase().trim(),visible=people.filter(p=>(!g||p.section===g)&&(p.matric+' '+p.student_name).toLowerCase().includes(q));
- const box=$('report'),table=el('table',''),head=table.insertRow();for(const h of ['#','Student','Group','Mark / '+max(k),'Status','Actions'])head.append(el('th',h));
- let done=0,sum=0;
- for(const [i,p] of visible.entries()){
- const m=marks.find(x=>x.matric===p.matric&&x.assessment===k),tr=table.insertRow();
- if(m){done++;sum+=Number(m.score)}
- tr.insertCell().textContent=i+1;const name=tr.insertCell();name.textContent=p.student_name+' · '+p.matric;if(p.review_note&&k==='project')name.append(el('strong',' • Review'));
+ const c=active,k=$('part').value,g=$('group').value,q=$('q').value.toLowerCase(),all=k==='all',a=c.scheme[k],ro=!!c.archived;
+ const shown=people.filter(p=>(!g||p.section===g)&&(p.student_name+' '+p.matric).toLowerCase().includes(q));
+ const table=el('table',''),h=table.insertRow();
+ const columns=all?[...c.scheme.map(x=>x.name+' /'+x.weight),'Total /'+total(c)]:['Mark / '+a.weight,'Status','Actions'];
+ for(let label of ['#','Student','Group',...columns])h.append(el('th',label));
+ let sum=0,done=0;
+ shown.forEach((p,i)=>{
+ const tr=table.insertRow();tr.insertCell().textContent=i+1;const name=tr.insertCell();name.textContent=p.student_name+' · '+p.matric;
+ if(p.review_note&&k==='0')name.append(el('strong',' • Review'));
  tr.insertCell().textContent=p.section;
- const input=el('input','');Object.assign(input,{type:'number',min:'0',max:String(max(k)),step:'0.01',required:true,value:m?.score??''});input.oninput=()=>input.dataset.edited='yes';tr.insertCell().append(input);
- tr.insertCell().textContent=m?.released?'Released':m?'Draft':'Pending';
- const cell=tr.insertCell(),save=el('button','Save'),release=el('button',m?.released?'Withdraw':'Release');cell.append(save,' ',release);
- release.disabled=!m||(!m.released&&!p.account);
- async function change(toggle){
+ if(all){let value=0,complete=true;c.scheme.forEach((x,j)=>{let m=p.scores[j];tr.insertCell().textContent=m?Number(m.score).toFixed(2):'—';if(m)value+=Number(m.score);else complete=false});tr.insertCell().textContent=complete?value.toFixed(2):'Pending';if(complete){sum+=value;done++}return}
+ const m=p.scores[k],input=el('input','');if(m){sum+=Number(m.score);done++}
+ Object.assign(input,{type:'number',step:'0.01',min:'0',max:String(a.weight),required:true,value:m?.score??'',disabled:ro});tr.insertCell().append(input);
+ input.oninput=()=>{dirty=true;input.dataset.edited='1'};
+ tr.insertCell().textContent=m?.released?'Released':m?'Draft':'Pending';const cell=tr.insertCell();cell.className='noPrint';if(ro)return;
+ function change(toggle){work(async()=>{
  if(!input.reportValidity())return;
- if(toggle&&Number(input.value)!==Number(m.score)){alert('Save your change first.');return}
- const next=toggle?!m.released:false;
- if(!confirm((toggle?release.textContent:'Save as draft')+' · '+p.student_name+' · '+parts[k]+' · '+input.value+'?'))return;
- const a={matric:p.matric,assessment:k,score:Number(input.value),released:next};
- save.disabled=release.disabled=true;
- try{const data=await api('/rest/v1/bida_scores?on_conflict=matric,assessment',[a],'resolution=merge-duplicates,return=representation');if(data.length!==1)throw Error('Unable to confirm save.');if(m)Object.assign(m,data[0]);else marks.push(data[0]);$('msg').textContent='';draw()}catch(e){$('msg').textContent=e.message;if(token)draw()}
- }
- save.onclick=()=>change(false);release.onclick=()=>change(true)
- }
- box.replaceChildren(el('p',parts[k]+' · '+visible.length+' students · '+done+ ' scored · Mean '+(done?(sum/done).toFixed(2):'—')),table)
+ if(toggle&&Number(input.value)!==Number(m.score))throw Error('Save the changed mark first.');
+ const next={score:Number(input.value),released:toggle?!m.released:false};
+ if(!confirm([toggle?(next.released?'Release':'Withdraw'):'Save as draft',c.term,c.code,p.student_name,a.name,input.value].join(' · ')))return;
+ if(c.id==='pilot'){
+ const rows=await rest('bida_scores?on_conflict=matric,assessment',[{matric:p.matric,assessment:a.key,...next}],'resolution=merge-duplicates,return=representation');
+ if(rows.length!==1)throw Error('Save could not be confirmed.');p.scores[k]=rows[0]
+ }else await patch(p,{scores:{...p.scores,[k]:next}});
+ delete input.dataset.edited;redrawPreservingEdits()
+ })}
+ const release=btn(m?.released?'Withdraw':'Release',()=>change(true));release.disabled=!m||(!m.released&&!p.account);cell.append(btn('Save',()=>change(false),true),' ',release);
+ if(!p.account)cell.append(' ',btn('Link account',()=>work(async()=>{
+ const email=prompt('Enter the verified email for '+p.student_name);if(!email)return;
+ const account=await rest('rpc/teaching_account',{address:email.trim()});if(!account)throw Error('No confirmed student account found for this email.');
+ if(confirm('Link '+p.matric+' to '+email+'?')){if(c.id==='pilot'){const changed=await rest('bida_roster?matric=eq.'+encodeURIComponent(p.matric)+'&account=is.null',{account},'return=representation','PATCH');if(changed.length!==1)throw Error('Refresh to check the existing link.');p.account=account}else await patch(p,{account});redrawPreservingEdits()}
+ })))
+ });
+ $('stats').textContent=(g?'Group '+g:'All groups')+' · '+(all?'Total carry marks':a.name)+' · '+shown.length+' students · '+done+' scored · Mean '+(done?(sum/done).toFixed(2):'—')+(ro?' · Archived':'');
+ $('grid').replaceChildren(table)
 }
-for(const id of ['section','part','q'])$(id).oninput=draw;$('print').onclick=()=>window.print();
-$('auth').onsubmit=async ev=>{
- ev.preventDefault();const btn=ev.target.querySelector('button');btn.disabled=true;$('msg').textContent='';
- try{
- const session=await api('/auth/v1/token?grant_type=password',{email:$('mail').value.trim(),password:$('pw').value});$('pw').value='';token=session.access_token;reset();
- await loadRecords();$('authBox').hidden=true;$('desk').hidden=false
- }catch(e){clearSession();$('msg').textContent=e.message}finally{btn.disabled=false}
-};
-async function loadRecords(){
- const staff=await api('/rest/v1/bida_staff?select=id');
- if(staff.length===1){
- [people,marks]=await Promise.all([api('/rest/v1/bida_roster?select=matric,student_name,section,review_note,account&order=student_name'),api('/rest/v1/bida_scores?select=matric,assessment,score,released')]);
- $('title').textContent='Lecturer dashboard';$('tools').hidden=false;draw()
- }else{$('title').textContent='My marks';results(await api('/rest/v1/rpc/bida_my_results',{}))}
- $('sync').textContent='Last loaded from Supabase · '+new Date().toLocaleTimeString('en-MY',{timeZone:'Asia/Kuala_Lumpur'})+' MYT';
+function redrawPreservingEdits(){
+ const saved=Array.from($('grid').querySelectorAll('input')).map(x=>x.dataset.edited?x.value:null);draw();dirty=false;
+ $('grid').querySelectorAll('input').forEach((x,i)=>{if(saved[i]!=null){x.value=saved[i];x.oninput()}})
 }
-$('refresh').onclick=async()=>{
- if(document.querySelector('#report input[data-edited]')&&!confirm('Discard unsaved changes and reload from Supabase?'))return;
- $('refresh').disabled=true;$('report').inert=true;$('msg').textContent='';
- try{await loadRecords()}catch(e){$('msg').textContent=e.message}finally{$('refresh').disabled=false;$('report').inert=false}
-};
+async function studentView(){
+ const [r,others]=await Promise.all([rest('rpc/bida_my_results',{}),rest('rpc/teaching_results',{})]);
+ if(r.length)others.unshift({...legacy,marks:Object.fromEntries(r.map(x=>[legacy.scheme.findIndex(y=>y.key===x.component),x.mark]))});
+ box.innerHTML='<h1>My marks</h1>';if(!others.length)box.append(el('p','No results are available for this account.'));
+ for(const c of others){let card=el('article','');card.append(el('small',c.term+' · '+c.code),el('h2',c.title));let sum=0,complete=true;
+ c.scheme.forEach((p,i)=>{let v=c.marks[i],line=el('div',p.name);line.className='row';line.append(el('strong',v==null?'Pending':Number(v).toFixed(2)+' / '+p.weight));card.append(line);if(v==null)complete=false;else sum+=Number(v)});
+ if(complete)card.append(el('h3','Total '+sum.toFixed(2)+' / '+total(c)));box.append(card)}
+}
 </script></html>
