@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://sxuuwxrbukqpolqvjusi.supabase.co; script-src 'sha256-0nFlVVwpWETeGKiJN0SmqEaFi6nn1xlpyiutkk0FqV4='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://sxuuwxrbukqpolqvjusi.supabase.co; script-src 'sha256-ju53zJDOnQ0LvAcfOvowmv8EDPZXtyPkgobCwkOKhDQ='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <title>Teaching dashboard | Carry marks</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#122948;font:15px/1.55 system-ui,sans-serif}header{background:#071b3c;color:white;border-bottom:4px solid #95cd48;padding:22px 5%}main{width:min(1180px,92%);margin:30px auto}nav,.row,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav,.row{justify-content:space-between}small{font-weight:700;color:#146580;letter-spacing:1px}header small{color:#b2e975}h1,h2,h3,p{margin:6px 0 15px}h1{font-size:clamp(24px,3vw,34px)}h2{font-size:21px}p,footer{color:#526780}button,input,select,textarea{font:inherit;padding:10px 13px;border:1px solid #c8d5e5;border-radius:8px;background:white;color:#12375f;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{background:#edf6ff}.primary{background:#006da6;color:white;border-color:transparent}.primary:hover{background:#065686}button:disabled{opacity:.48;cursor:default}article,.panel{background:#fff;border:1px solid #dee6ee;border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 5px 16px #152b4805}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin:16px 0}.grid article{margin:0;display:flex;flex-direction:column;align-items:start}.grid article .line{margin-top:auto}.tag{font-size:13px;color:#116356;background:#e1f6ef;padding:5px 10px;border-radius:6px}.muted{color:#5c6d82;background:#edf1f7}label{display:block;font-weight:600;margin:10px 0}label input,label textarea{display:block;margin-top:5px;width:100%;font-weight:400}#authBox{max-width:465px;margin:8vh auto;padding:32px}#msg{position:sticky;top:0;background:#fff0cb;color:#793c00;z-index:3}#msg:not(:empty){padding:12px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:11px 8px;border-bottom:1px solid #e7edf5}th{background:#edf3f8}input[type=number]{width:95px}.scroll{overflow:auto}details{margin:15px 0}summary{cursor:pointer;font-weight:650;color:#006da6}.component{margin:8px 0}.component input:first-child{flex:1}footer{margin:25px 0;font-size:13px}.row{border-bottom:1px solid #e3ebf2;padding:12px 0}[hidden]{display:none!important} @media print{header,button,details,footer,.noPrint,#msg,select,#q{display:none!important}main{width:100%;margin:0}.scroll{overflow:visible}article{padding:0;border:0}td,th{padding:4px}input{border:0;padding:0}tr{break-inside:avoid}}
@@ -116,6 +116,22 @@ function draw(){
  let sum=0,done=0;
  shown.forEach((p,i)=>{
  const tr=table.insertRow();tr.insertCell().textContent=i+1;const name=tr.insertCell();name.textContent=p.student_name+' · '+p.matric;
+ if(c.id==='pilot'){
+ const details=el('div','');details.className='noPrint';
+ const content=el('div','');content.hidden=true;
+ const toggle=btn('Profile',()=>work(async()=>{
+ if(!content.hidden){content.replaceChildren();content.hidden=true;toggle.textContent='Profile';return}
+ const x=await rest('rpc/a261_profile',{student_id:p.matric});
+ if(!x)content.append(el('p','No exact enrolment match. Check matric number.'));
+ else {
+ if(x.review)content.append(el('strong',x.review));
+ for(const field of [x.name,x.team+' · '+x.semester,x.programme,x.email,'Phone as recorded · '+x.phone])content.append(el('div',field));
+ content.append(el('small','Verify the email with the student before linking an account.'));
+ }
+ content.hidden=false;toggle.textContent='Hide profile'
+ }));
+ details.append(toggle,content);name.append(details)
+ }
  if(p.review_note&&k==='0')name.append(el('strong',' • Review'));
  tr.insertCell().textContent=p.section;
  if(all){let value=0,complete=true;c.scheme.forEach((x,j)=>{let m=p.scores[j];tr.insertCell().textContent=m?Number(m.score).toFixed(2):'—';if(m)value+=Number(m.score);else complete=false});tr.insertCell().textContent=complete?value.toFixed(2):'Pending';if(complete){sum+=value;done++}return}
@@ -221,3 +237,4 @@ async function feedbackDesk(mode='Individual',search=''){
 
 $('startup').hidden=true;$('loginButton').disabled=false;$('loginButton').textContent='Sign in';
 </script></html>
+
