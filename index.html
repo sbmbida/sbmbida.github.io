@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://sxuuwxrbukqpolqvjusi.supabase.co; script-src 'sha256-mrSneHX4O0EROM3q8TaliRuozxMgLmda90YweXxbMjs='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://sxuuwxrbukqpolqvjusi.supabase.co; script-src 'sha256-jbgNqWHEtPFyq1yIfmm94DjzORs9GS2TJbb03PTPK48='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <title>Teaching dashboard | Carry marks</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#122948;font:15px/1.55 system-ui,sans-serif}header{background:#071b3c;color:white;border-bottom:4px solid #95cd48;padding:22px 5%}main{width:min(1180px,92%);margin:30px auto}nav,.row,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav,.row{justify-content:space-between}small{font-weight:700;color:#146580;letter-spacing:1px}header small{color:#b2e975}h1,h2,h3,p{margin:6px 0 15px}h1{font-size:clamp(24px,3vw,34px)}h2{font-size:21px}p,footer{color:#526780}button,input,select,textarea{font:inherit;padding:10px 13px;border:1px solid #c8d5e5;border-radius:8px;background:white;color:#12375f;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{background:#edf6ff}.primary{background:#006da6;color:white;border-color:transparent}.primary:hover{background:#065686}button:disabled{opacity:.48;cursor:default}article,.panel{background:#fff;border:1px solid #dee6ee;border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 5px 16px #152b4805}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin:16px 0}.grid article{margin:0;display:flex;flex-direction:column;align-items:start}.grid article .line{margin-top:auto}.tag{font-size:13px;color:#116356;background:#e1f6ef;padding:5px 10px;border-radius:6px}.muted{color:#5c6d82;background:#edf1f7}label{display:block;font-weight:600;margin:10px 0}label input,label textarea{display:block;margin-top:5px;width:100%;font-weight:400}#authBox{max-width:465px;margin:8vh auto;padding:32px}#msg{position:sticky;top:0;background:#fff0cb;color:#793c00;z-index:3}#msg:not(:empty){padding:12px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:11px 8px;border-bottom:1px solid #e7edf5}th{background:#edf3f8}input[type=number]{width:95px}.scroll{overflow:auto}details{margin:15px 0}summary{cursor:pointer;font-weight:650;color:#006da6}.component{margin:8px 0}.component input:first-child{flex:1}footer{margin:25px 0;font-size:13px}.row{border-bottom:1px solid #e3ebf2;padding:12px 0}[hidden]{display:none!important} @media print{header,button,details,footer,.noPrint,#msg,select,#q{display:none!important}main{width:100%;margin:0}.scroll{overflow:visible}article{padding:0;border:0}td,th{padding:4px}input{border:0;padding:0}tr{break-inside:avoid}}
 #desk article p{white-space:pre-line} #desk textarea{min-height:10rem}.student{overflow-wrap:anywhere}.student progress{width:100%;height:12px;accent-color:#08759b;display:block;margin:4px 0 15px}.student .summary{background:#092343;color:white;padding:18px;border-radius:12px;margin:18px 0}.summary small{color:#b2e975}.summary strong{font-size:24px}.student .copy{white-space:pre-wrap}.student .deduct{color:#923910}.student h3{margin-top:20px}.student .row strong{margin-left:auto}.student textarea{margin-bottom:10px}
 </style>
 <header><nav><div><small>UNIVERSITI UTARA MALAYSIA</small><div style="font-size:23px;font-weight:700">Carry Marks</div></div><div id="bar" class="line" hidden><button id="home">All subjects</button><button id="refresh">Refresh data</button><button id="logout">Sign out</button></div></nav></header>
-<main><div role="alert" id="msg"></div><article id="authBox"><small>LECTURER &amp; STUDENT ACCESS</small><h1>Sign in</h1><form id="auth"><label>Registered email<input id="mail" type="email" autocomplete="username" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" required></label><button id="loginButton" disabled class="primary">Loading sign-in…</button><p id="startup">If sign-in does not load, refresh this page.</p></form><p>Existing BIDA accounts work here. Use your carry marks password only.</p></article><div id="desk" hidden></div><footer>Private academic records · Automatic sign-out after 15 minutes of inactivity · CMS 1.2.1</footer></main><script>
+<main><div role="alert" id="msg"></div><article id="authBox"><small>LECTURER &amp; STUDENT ACCESS</small><h1>Sign in</h1><form id="auth"><label>Registered email<input id="mail" type="email" autocomplete="username" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" required></label><button id="loginButton" disabled class="primary">Loading sign-in…</button><p id="startup">If sign-in does not load, refresh this page.</p></form><p>Existing BIDA accounts work here. Use your carry marks password only.</p></article><div id="desk" hidden></div><footer>Private academic records · Automatic sign-out after 15 minutes of inactivity · CMS 1.3.0</footer></main><script>
 
 'use strict';
 
@@ -186,16 +186,58 @@ function breakdown(panel,label,value,max,loss=''){
  if(value!=null){
  const bar=el('progress','');bar.max=Number(max);bar.value=Number(value);bar.setAttribute('aria-label',label);panel.append(bar)}
 }
+const levels=['Pending','Limited','Satisfactory','Good','Excellent'];
+const digital=['Digital Data Creation','Digital Analysis & Visualisation','Independent Digital Interpretation','AI Use & Verification','Comparison, Reflection & Responsible Use'];
+const numeracy=['Find and Understand the Data','Establish the Initial Picture','Investigate Deeper','Managerial Decision Challenge','Communicate the Analysis'];
+const digitalWeights=[25,25,15,15,20],teamWeights=[15,20,30,25,10];
+function criterion(panel,label,weight,rating){
+ const line=el('div',label+' · '+weight+'%');line.className='row';
+ line.append(el('strong',rating?levels[rating]+' · '+rating+' / 4':'Pending · — / 4'));
+ const bar=el('progress','');bar.max=4;bar.value=rating;
+ bar.setAttribute('aria-label',label);bar.setAttribute('aria-valuetext',levels[rating]);
+ panel.append(line,bar)
+}
+function rubricTitle(p,title){
+ p.append(el('h2',title),el('p','1 Limited · 2 Satisfactory · 3 Good · 4 Excellent'))
+}
+function readTeam(text=''){
+ const match=/^Numeracy ratings \(1–4, Parts 1–5\) · ([1-4–](?:, [1-4–]){4})(?:\r?\n|$)/.exec(text||'');
+ return {ratings:match?match[1].split(', ').map(v=>Number(v)||0):[0,0,0,0,0],note:match?text.slice(match[0].length):text||''}
+}
+function teamBody(ratings,note){
+ return 'Numeracy ratings (1–4, Parts 1–5) · '+ratings.map(v=>v||'–').join(', ')+'\n'+note
+}
+function teamTotal(ratings){
+ return ratings.every(Boolean)?(ratings.reduce((sum,v,i)=>sum+v*teamWeights[i],0)/20).toFixed(2):''
+}
+function teamEditor(p,ratings,score,edit){
+ rubricTitle(p,'Group project rubric · Numeracy skills');
+ const totalLabel=el('h3','Weighted team score / 20');
+ function update(){score.value=teamTotal(ratings)}
+ numeracy.forEach((title,i)=>{
+ const label='Part '+(i+1)+' · '+title+' · '+teamWeights[i]+'%';
+ const row=el('div',label),select=el('select','');row.className='row';
+ select.setAttribute('aria-label',label);
+ levels.forEach((name,j)=>{const o=el('option',j?j+' / 4 · '+name:'Select rating');o.value=String(j);select.append(o)});
+ select.value=String(ratings[i]);
+ const bar=el('progress','');bar.max=4;bar.value=ratings[i];bar.setAttribute('aria-label',label);
+ select.onchange=()=>{ratings[i]=Number(select.value);bar.value=ratings[i];update();edit()};
+ row.append(select);p.append(row,bar)
+ });
+ score.readOnly=true;score.placeholder='Pending';score.setAttribute('aria-label','Weighted score out of 20');update();p.append(totalLabel,score,el('h3','Lecturer feedback'))
+}
 function renderComments(p,text){
  let part='rubric';
- p.append(el('h2','Individual project rubric'));
+ rubricTitle(p,'Individual project rubric · Digital skills');
  for(const line of text.split(/\r?\n/)){
  const t=line.trim();if(!t)continue;
  if(part==='rubric'&&/^BPMNK2033 · Individual assignment · [\d.]+\/20$/.test(t))continue;
  if(t==='Feedback'||t==='Personalised Recommendations for Improvement'){
  part='comment';p.append(el('h3',t==='Feedback'?'Lecturer feedback':t));continue}
  const m=part==='rubric'&&t.match(/^(.+?):\s*([\d.]+)\s*\/\s*([\d.]+)\s*(?:\(([−-][\d.]+)\))?$/);
- if(m)breakdown(p,m[1],m[2],m[3],m[4]);
+ const index=m?digital.indexOf(m[1]):-1;
+ const rating=m?4*Number(m[2])/Number(m[3]):0;
+ if(index>=0&&Number.isInteger(rating)&&rating>=1&&rating<=4)criterion(p,m[1],digitalWeights[index],rating);
  else p.append(el('p',line))
  }
 }
@@ -216,7 +258,7 @@ async function myFeedback(row){
  if(!x)return;
  const p=el('article','');p.className='student';box.append(p);
  if(x.individual)renderComments(p,x.individual);
- else p.append(el('h2','Individual project feedback'),el('p','Feedback pending.'));
+ else {rubricTitle(p,'Individual project rubric · Digital skills');digital.forEach((name,i)=>criterion(p,name,digitalWeights[i],0));p.append(el('p','Feedback pending.'))}
  const canRequest=v=>v?.redo_enabled===true&&v.status==='None'&&!!v.individual;
  if(['Pending','Approved','Declined'].includes(x.status)||canRequest(x)){
  p.append(el('h3','Individual project redo'));
@@ -232,8 +274,11 @@ async function myFeedback(row){
  }),true))}
  }
  const group=el('article','');group.className='student';
- const comment=el('p',x.feedback||'Feedback pending');comment.className='copy';
- group.append(el('h2','Group project feedback · '+x.team),comment);box.append(group)
+ const teamData=readTeam(x.feedback);
+ rubricTitle(group,'Group project rubric · Numeracy skills · '+x.team);
+ numeracy.forEach((name,i)=>criterion(group,'Part '+(i+1)+' · '+name,teamWeights[i],teamData.ratings[i]));
+ const comment=el('p',teamData.note||'Feedback pending');comment.className='copy';
+ group.append(el('h3','Group project feedback'),comment);box.append(group)
 }
 async function feedbackDesk(mode='Individual',search=''){
  const d=await fb('list');dirty=false;active=null;
@@ -256,17 +301,24 @@ async function feedbackDesk(mode='Individual',search=''){
  if(group)p.append(el('p',d.students.filter(v=>v.team===id).map(v=>v.name).join(' · ')));
  else p.append(el('p','CMS /20 · '+(r.live??'Missing')+' ('+(r.released?'released':'withheld')+')   |   File /20 · '+(r.reference??'Missing')+((r.flag||r.live!==r.reference||r.reference==null)?' · Check before release':'')));
  if(decision){p.append(el('p',r.request));if(r.status!=='Pending'){p.append(el('p',r.reply));continue}}
- let a=noteInput(decision?'':r.commentary,decision?'Reply with your decision and any submission instructions.':'Student-facing feedback'),score=el('input','');
- if(group){score.type='number';score.min=0;score.max=20;score.step='0.01';score.value=r.score??'';score.oninput=()=>dirty=true;p.append(el('label','Team score /20'),score)}
+ const entry=group?readTeam(r.commentary):null;
+ let a=noteInput(decision?'':group?entry.note:r.commentary,decision?'Reply with your decision and any submission instructions.':'Student-facing feedback'),score=el('input','');
+ if(group){p.classList.add('student');a.maxLength=2940;teamEditor(p,entry.ratings,score,editing)}
+ if(!group&&!decision){
+ const preview=el('details',''),view=el('div','');view.className='student';
+ preview.append(el('summary','Preview student rubric and feedback'),view);
+ preview.ontoggle=()=>{if(preview.open){view.replaceChildren();renderComments(view,a.value)}};
+ a.addEventListener('input',()=>{preview.open=false});p.append(preview)
+ }
  const actions=el('nav','');p.append(a,actions);
  for(const [label,result] of decision?[['Approve','Approved'],['Decline','Declined']]:[[r.visible?'Withhold and save':'Save draft','draft'],['Publish','publish']]){
  actions.append(btn(label,()=>work(async()=>{
  if(result==='publish'&&blocked)throw Error('Verify the account links first.');
  if(result!=='draft'&&!a.value.trim())throw Error('Enter feedback or a reply first.');
- if(group&&(!score.checkValidity()||(result==='publish'&&score.value==='')))throw Error('Enter a score from 0 to 20.');
+ if(group&&result==='publish'&&!teamTotal(entry.ratings))throw Error('Select all five ratings before publishing.');
  if(!group&&!decision&&result==='publish'&&(!r.released||r.live==null))throw Error('Check and release the individual mark first.');
  if(!confirm(label+' for '+id+(group?' and all members':'')+'?'))return;
- await fb(decision?'decision':group?'team':'individual',{item:id,body:a.value.trim(),result,points:group?(score.value===''?null:Number(score.value)):r.live,version_no:r.rev});
+ await fb(decision?'decision':group?'team':'individual',{item:id,body:group?teamBody(entry.ratings,a.value.trim()):a.value.trim(),result,points:group?(score.value===''?null:Number(score.value)):r.live,version_no:r.rev});
  dirty=false;await feedbackDesk(mode,q.value);$('msg').textContent='Saved · '+id
  }),result==='publish'))}
  if(mode==='Individual'&&r.status==='None'){
@@ -347,6 +399,7 @@ async function accountDesk(){
 
 $('startup').hidden=true;$('loginButton').disabled=false;$('loginButton').textContent='Sign in';
 </script></html>
+
 
 
 
