@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://sxuuwxrbukqpolqvjusi.supabase.co; script-src 'sha256-T4eJ0KbAzBWhctrF6g86mr/K7O0EItGLwJL8KqPqQCM='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://sxuuwxrbukqpolqvjusi.supabase.co; script-src 'sha256-UHVegXXOYJJ6RDIzEyKcfprRVv/gHWgHj9gLo1INlaM='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <title>Teaching dashboard | Carry marks</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#122948;font:15px/1.55 system-ui,sans-serif}header{background:#071b3c;color:white;border-bottom:4px solid #95cd48;padding:22px 5%}main{width:min(1180px,92%);margin:30px auto}nav,.row,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav,.row{justify-content:space-between}small{font-weight:700;color:#146580;letter-spacing:1px}header small{color:#b2e975}h1,h2,h3,p{margin:6px 0 15px}h1{font-size:clamp(24px,3vw,34px)}h2{font-size:21px}p,footer{color:#526780}button,input,select,textarea{font:inherit;padding:10px 13px;border:1px solid #c8d5e5;border-radius:8px;background:white;color:#12375f;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{background:#edf6ff}.primary{background:#006da6;color:white;border-color:transparent}.primary:hover{background:#065686}button:disabled{opacity:.48;cursor:default}article,.panel{background:#fff;border:1px solid #dee6ee;border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 5px 16px #152b4805}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin:16px 0}.grid article{margin:0;display:flex;flex-direction:column;align-items:start}.grid article .line{margin-top:auto}.tag{font-size:13px;color:#116356;background:#e1f6ef;padding:5px 10px;border-radius:6px}.muted{color:#5c6d82;background:#edf1f7}label{display:block;font-weight:600;margin:10px 0}label input,label textarea{display:block;margin-top:5px;width:100%;font-weight:400}#authBox{max-width:465px;margin:8vh auto;padding:32px}#msg{position:sticky;top:0;background:#fff0cb;color:#793c00;z-index:3}#msg:not(:empty){padding:12px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:11px 8px;border-bottom:1px solid #e7edf5}th{background:#edf3f8}input[type=number]{width:95px}.scroll{overflow:auto}details{margin:15px 0}summary{cursor:pointer;font-weight:650;color:#006da6}.component{margin:8px 0}.component input:first-child{flex:1}footer{margin:25px 0;font-size:13px}.row{border-bottom:1px solid #e3ebf2;padding:12px 0}[hidden]{display:none!important} @media print{header,button,details,footer,.noPrint,#msg,select,#q{display:none!important}main{width:100%;margin:0}.scroll{overflow:visible}article{padding:0;border:0}td,th{padding:4px}input{border:0;padding:0}tr{break-inside:avoid}}
 #desk article p{white-space:pre-line} #desk textarea{min-height:10rem}.student{overflow-wrap:anywhere}.student progress{width:100%;height:12px;accent-color:#08759b;display:block;margin:4px 0 15px}.student .summary{background:#092343;color:white;padding:18px;border-radius:12px;margin:18px 0}.summary small{color:#b2e975}.summary strong{font-size:24px}.student .copy{white-space:pre-wrap}.student .deduct{color:#923910}.student h3{margin-top:20px}.student .row strong{margin-left:auto}.student textarea{margin-bottom:10px}
 </style>
 <header><nav><div><small>UNIVERSITI UTARA MALAYSIA</small><div style="font-size:23px;font-weight:700">Carry Marks</div></div><div id="bar" class="line" hidden><button id="home">All subjects</button><button id="refresh">Refresh data</button><button id="logout">Sign out</button></div></nav></header>
-<main><div role="alert" id="msg"></div><article id="authBox"><small>LECTURER &amp; STUDENT ACCESS</small><h1>Sign in</h1><form id="auth"><label>Registered email<input id="mail" type="email" autocomplete="username" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" required></label><button id="loginButton" disabled class="primary">Loading sign-in…</button><p id="startup">If sign-in does not load, refresh this page.</p></form><p>Existing BIDA accounts work here. Use your carry marks password only.</p></article><div id="desk" hidden></div><footer>Private academic records · Automatic sign-out after 15 minutes of inactivity · CMS 1.4.0</footer></main><script>
+<main><div role="alert" id="msg"></div><article id="authBox"><small>LECTURER &amp; STUDENT ACCESS</small><h1>Sign in</h1><form id="auth"><label>Registered email<input id="mail" type="email" autocomplete="username" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" required></label><button id="loginButton" disabled class="primary">Loading sign-in…</button><p id="startup">If sign-in does not load, refresh this page.</p></form><p>Existing BIDA accounts work here. Use your carry marks password only.</p></article><div id="desk" hidden></div><footer>Private academic records · Automatic sign-out after 15 minutes of inactivity · CMS 1.5.0</footer></main><script>
 
 'use strict';
 
@@ -369,11 +369,36 @@ function pendingWorkbook(rows){
  const end=new Uint8Array([80,75,5,6,0,0,0,0,...word(directory.length),...word(directory.length),...dword(directory.reduce((n,d)=>n+d.length,0)),...dword(offset),0,0]);
  return new Blob([...parts,...directory,end],{type:mime+'sheet'})
 }
+const invitation=body=>api('/functions/v1/a261-invitations',body);
 async function accountDesk(){
+ const invites=await rest('rpc/a261_invite_status',{});
  const rows=await rest('rpc/a261_activation_dashboard',{});active=null;dirty=false;
- box.innerHTML='<small>A261 · BPMNK2033</small><h1>Account Activation Dashboard</h1><article><div class="scroll"><table><thead><tr><th>Group</th><th>Registered</th><th>Activated</th><th>Pending</th><th>Signed in</th><th>Awaiting first sign-in</th></tr></thead><tbody id="activity"></tbody></table></div><small>Activated means a confirmed account is linked. Awaiting first sign-in counts activated accounts only. Percentages use all registered students in each row.</small><div id="stamp"></div></article><article><p id="counts"></p><p>Check the registered email against a trusted university record. Start with one student. Existing logins are skipped. No confirmation emails or marks are sent.</p><div class="line"><input id="findAccount" type="search" placeholder="Name, matric or email"><select aria-label="Activation status" id="activityFilter"><option value="">All statuses</option><option value="pending">Pending activation</option><option value="active">Activated</option><option value="signed">Signed in</option><option value="waiting">Awaiting first sign-in</option></select><select aria-label="Group" id="sectionAccount"><option value="">Both groups</option><option>C</option><option>D</option></select></div><nav id="bulk"></nav><p id="progress" role="status"></p><div id="output"></div></article><div id="directory"></div>';
+ box.innerHTML='<small>A261 · BPMNK2033</small><h1>Account Activation Dashboard</h1><article><div class="scroll"><table><thead><tr><th>Group</th><th>Registered</th><th>Activated</th><th>Pending</th><th>Signed in</th><th>Awaiting first sign-in</th></tr></thead><tbody id="activity"></tbody></table></div><small>Activated means a confirmed account is linked. Awaiting first sign-in counts activated accounts only. Percentages use all registered students in each row.</small><div id="stamp"></div></article><article><h2>Email invitations</h2><p>Send a private 48-hour password setup link to eligible pending students in both groups. This ignores list filters. Existing accounts and name flags are skipped. Sent means accepted by the email provider.</p><nav id="mailActions"></nav><p id="mailReport" role="status"></p></article><article><p id="counts"></p><p>Manual account creation below is separate and sends no email. Check registered addresses against university records.</p><div class="line"><input id="findAccount" type="search" placeholder="Name, matric or email"><select aria-label="Activation status" id="activityFilter"><option value="">All statuses</option><option value="pending">Pending activation</option><option value="active">Activated</option><option value="signed">Signed in</option><option value="waiting">Awaiting first sign-in</option></select><select aria-label="Group" id="sectionAccount"><option value="">Both groups</option><option>C</option><option>D</option></select></div><nav id="bulk"></nav><p id="progress" role="status"></p><div id="output"></div></article><div id="directory"></div>';
  const picked=new Set(),out=[],progress=$('progress'),table=$('directory'),panel=$('output'),actions=$('bulk');
- const locked=r=>r.linked||r.existing||r.state;
+ const locked=r=>r.linked||r.existing||r.state||['sending','sent','claiming','used'].includes(invites[r.m]);
+ const report=$('mailReport');
+ const eligible=(r,resend)=>!r.linked&&!r.existing&&!r.state&&!r.review&&!!r.email&&(resend?['sent','sending'].includes(invites[r.m]):[undefined,'failed','expired'].includes(invites[r.m]));
+ async function sendBatch(resend){
+ const batch=rows.filter(r=>eligible(r,resend)),session=generation;
+ if(!batch.length){report.textContent='No eligible students for this action.';return}
+ if((await invitation({action:'ready'})).state!=='ready'){report.textContent='Email setup required. Configure RESEND_API_KEY and CMS_FROM_EMAIL in Supabase Edge Function Secrets. No email sent.';return}
+ if(!confirm((resend?'Replace previous links for up to ':'Send private activation links to ')+batch.length+' students across Groups C and D? I have verified their registered email addresses. Keep this page open until complete.'))return;
+ picked.clear();let sent=0,skip=0;
+ for(const r of batch){
+ if(session!==generation)return;
+ report.textContent='Sending invitations · '+(sent+skip+1)+' of '+batch.length;
+ let state;
+ try{state=(await invitation({action:resend?'resend':'issue',m:r.m,email:r.email})).state}catch{state='unknown'}
+ if(session!==generation)return;
+ if(state==='skipped')skip++;
+ else if(state==='sent'){sent++;invites[r.m]='sent'}
+ else{report.textContent='Stopped after '+sent+' accepted. Check email settings and provider limits, then refresh before retrying.';drawAccounts();return}
+ await new Promise(done=>setTimeout(done,650))
+ }
+ if(session!==generation)return;
+ report.textContent=sent+' accepted · '+skip+' skipped. Resends require a 10-minute wait. Refresh to see new activations.';drawAccounts()
+ }
+ $('mailActions').append(btn('Send Activation Email to All Students',()=>work(()=>sendBatch(false)),true),btn('Resend to invited students still pending',()=>work(()=>sendBatch(true))));
  const clock=t=>new Date(t).toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur',dateStyle:'medium',timeStyle:'short'})+' MYT';
  $('stamp').textContent='Loaded '+clock(Date.now())+' · Refresh for latest sign-ins';
  function summary(){
@@ -403,6 +428,7 @@ async function accountDesk(){
  label.append(cb,document.createTextNode(' '+(rows.indexOf(r)+1)+' · '+r.team+' · '+r.m+' · '+r.name));
  line.append(label,el('div',r.email),el('strong',r.state||(r.linked?'Linked':r.existing?'Existing login · verify and link in course':'Available')));
  line.append(el('div',r.active?'Activated · '+(r.last_login?'Last sign-in '+clock(r.last_login):'Awaiting first sign-in'):'Pending activation'));
+ if(!r.active&&invites[r.m])line.append(el('div','Invitation · '+invites[r.m]));
  if(r.review)line.append(el('p','Check enrolment name · '+r.form_name));
  table.append(line)
  }}
@@ -438,6 +464,23 @@ async function accountDesk(){
 }
 
 
+if(/^#activate=[a-f0-9]{64}$/.test(location.hash)){
+ const code=location.hash.slice(10);
+ history.replaceState(null,'',location.pathname+location.search);
+ $('authBox').hidden=true;
+ const card=el('article','');$('authBox').before(card);
+ card.innerHTML='<small>BPMNK2033 · BIDA</small><h1>Activate your account</h1><p>Choose a new CMS password. Use at least 12 characters and no more than 72 bytes.</p><form id="activateForm"><label>New password<input type="password" id="newPassword" autocomplete="new-password" minlength="12" required></label><label>Confirm password<input type="password" id="repeatPassword" autocomplete="new-password" required></label><button class="primary" id="activateBtn">Activate account</button></form><p role="status" id="setupMsg"></p><a href="/">Return to sign in</a>';
+ $('activateForm').onsubmit=async e=>{
+ e.preventDefault();const password=$('newPassword').value,msg=$('setupMsg');
+ if(password!==$('repeatPassword').value||new TextEncoder().encode(password).length>72){msg.textContent='Check the length and make sure both passwords match.';return}
+ $('activateBtn').disabled=true;msg.textContent='Activating…';
+ try{const result=await invitation({action:'activate',code,password});
+ if(result.state==='activated'){card.remove();$('authBox').hidden=false;$('msg').textContent='Account activated. Sign in with the email that received the invitation and your new password.';return}
+ msg.textContent=result.state==='retry'?'Try a different password. If this continues, contact your lecturer.':'Link expired, used or unavailable. Try signing in or ask your lecturer for help.'
+ }catch{msg.textContent='Could not confirm activation. Try signing in or contact your lecturer.'}
+ $('activateBtn').disabled=false
+ }
+}
 $('startup').hidden=true;$('loginButton').disabled=false;$('loginButton').textContent='Sign in';
 </script></html>
 
