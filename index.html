@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://sxuuwxrbukqpolqvjusi.supabase.co; script-src 'sha256-jbgNqWHEtPFyq1yIfmm94DjzORs9GS2TJbb03PTPK48='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://sxuuwxrbukqpolqvjusi.supabase.co; script-src 'sha256-T4eJ0KbAzBWhctrF6g86mr/K7O0EItGLwJL8KqPqQCM='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <title>Teaching dashboard | Carry marks</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#122948;font:15px/1.55 system-ui,sans-serif}header{background:#071b3c;color:white;border-bottom:4px solid #95cd48;padding:22px 5%}main{width:min(1180px,92%);margin:30px auto}nav,.row,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav,.row{justify-content:space-between}small{font-weight:700;color:#146580;letter-spacing:1px}header small{color:#b2e975}h1,h2,h3,p{margin:6px 0 15px}h1{font-size:clamp(24px,3vw,34px)}h2{font-size:21px}p,footer{color:#526780}button,input,select,textarea{font:inherit;padding:10px 13px;border:1px solid #c8d5e5;border-radius:8px;background:white;color:#12375f;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{background:#edf6ff}.primary{background:#006da6;color:white;border-color:transparent}.primary:hover{background:#065686}button:disabled{opacity:.48;cursor:default}article,.panel{background:#fff;border:1px solid #dee6ee;border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 5px 16px #152b4805}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin:16px 0}.grid article{margin:0;display:flex;flex-direction:column;align-items:start}.grid article .line{margin-top:auto}.tag{font-size:13px;color:#116356;background:#e1f6ef;padding:5px 10px;border-radius:6px}.muted{color:#5c6d82;background:#edf1f7}label{display:block;font-weight:600;margin:10px 0}label input,label textarea{display:block;margin-top:5px;width:100%;font-weight:400}#authBox{max-width:465px;margin:8vh auto;padding:32px}#msg{position:sticky;top:0;background:#fff0cb;color:#793c00;z-index:3}#msg:not(:empty){padding:12px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:11px 8px;border-bottom:1px solid #e7edf5}th{background:#edf3f8}input[type=number]{width:95px}.scroll{overflow:auto}details{margin:15px 0}summary{cursor:pointer;font-weight:650;color:#006da6}.component{margin:8px 0}.component input:first-child{flex:1}footer{margin:25px 0;font-size:13px}.row{border-bottom:1px solid #e3ebf2;padding:12px 0}[hidden]{display:none!important} @media print{header,button,details,footer,.noPrint,#msg,select,#q{display:none!important}main{width:100%;margin:0}.scroll{overflow:visible}article{padding:0;border:0}td,th{padding:4px}input{border:0;padding:0}tr{break-inside:avoid}}
 #desk article p{white-space:pre-line} #desk textarea{min-height:10rem}.student{overflow-wrap:anywhere}.student progress{width:100%;height:12px;accent-color:#08759b;display:block;margin:4px 0 15px}.student .summary{background:#092343;color:white;padding:18px;border-radius:12px;margin:18px 0}.summary small{color:#b2e975}.summary strong{font-size:24px}.student .copy{white-space:pre-wrap}.student .deduct{color:#923910}.student h3{margin-top:20px}.student .row strong{margin-left:auto}.student textarea{margin-bottom:10px}
 </style>
 <header><nav><div><small>UNIVERSITI UTARA MALAYSIA</small><div style="font-size:23px;font-weight:700">Carry Marks</div></div><div id="bar" class="line" hidden><button id="home">All subjects</button><button id="refresh">Refresh data</button><button id="logout">Sign out</button></div></nav></header>
-<main><div role="alert" id="msg"></div><article id="authBox"><small>LECTURER &amp; STUDENT ACCESS</small><h1>Sign in</h1><form id="auth"><label>Registered email<input id="mail" type="email" autocomplete="username" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" required></label><button id="loginButton" disabled class="primary">Loading sign-in…</button><p id="startup">If sign-in does not load, refresh this page.</p></form><p>Existing BIDA accounts work here. Use your carry marks password only.</p></article><div id="desk" hidden></div><footer>Private academic records · Automatic sign-out after 15 minutes of inactivity · CMS 1.3.0</footer></main><script>
+<main><div role="alert" id="msg"></div><article id="authBox"><small>LECTURER &amp; STUDENT ACCESS</small><h1>Sign in</h1><form id="auth"><label>Registered email<input id="mail" type="email" autocomplete="username" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" required></label><button id="loginButton" disabled class="primary">Loading sign-in…</button><p id="startup">If sign-in does not load, refresh this page.</p></form><p>Existing BIDA accounts work here. Use your carry marks password only.</p></article><div id="desk" hidden></div><footer>Private academic records · Automatic sign-out after 15 minutes of inactivity · CMS 1.4.0</footer></main><script>
 
 'use strict';
 
@@ -43,13 +43,13 @@ $('auth').onsubmit=e=>{e.preventDefault();work(async()=>{
  }catch(e){clearSession();throw e}finally{$('loginButton').disabled=false;$('loginButton').textContent='Sign in'}
 })};
 $('home').onclick=()=>discard()&&work(dashboard);
-$('refresh').onclick=()=>discard()&&work(async()=>{if(active){let g=$('group').value,k=$('part').value,q=$('q').value;await courses();await openCourse(list.find(c=>c.id===active.id),g,k,q)}else await dashboard()});
+$('refresh').onclick=()=>discard()&&work(async()=>{if($('sectionAccount'))return accountDesk();if(active){let g=$('group').value,k=$('part').value,q=$('q').value;await courses();await openCourse(list.find(c=>c.id===active.id),g,k,q)}else await dashboard()});
 $('logout').onclick=()=>discard()&&logout();
 async function courses(){list=[legacy,...await rest('teaching_courses?select=*&order=created_at.desc')]}
 async function dashboard(){if(!staff)return studentView();await courses();active=null;dirty=false;people=[];marks=[];renderHome()}
 function renderHome(){
  box.innerHTML='<nav><h1>My subjects</h1><button class="primary" id="new">+ New offering</button></nav><div class="line"><select id="term"><option value="">All semesters / years</option>'+opts([...new Set(list.map(c=>c.term))])+'</select><select id="filter">'+opts(['Active','Archived','All offerings'])+'</select></div><div id="cards" class="grid"></div><h2>Quick setup</h2><p>Choose a starting point, then enter the assigned semester or year, groups and assessment weights.</p><div class="grid" id="templates"></div>';
- box.prepend(btn('Student accounts',()=>work(accountDesk),true),document.createTextNode(' '),btn('A261 · Project feedback & redo requests',()=>work(feedbackDesk),true));
+ box.prepend(btn('Student accounts · Activation dashboard',()=>work(accountDesk),true),document.createTextNode(' '),btn('A261 · Project feedback & redo requests',()=>work(feedbackDesk),true));
  $('new').onclick=()=>setup({});$('term').value=term;$('filter').value=filter;
  $('filter').onchange=$('term').onchange=()=>{term=$('term').value;filter=$('filter').value;renderHome()};
  for(const c of list.filter(c=>(!term||c.term===term)&&(filter==='All offerings'||!!c.archived===(filter==='Archived')))){
@@ -344,30 +344,71 @@ async function feedbackDesk(mode='Individual',search=''){
 function newPass(){
  return 'Aa7!'+Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('')
 }
+function pendingWorkbook(rows){
+ const enc=new TextEncoder(), parts=[], directory=[];
+ const word=n=>[n&255,n>>>8&255],dword=n=>[...word(n),...word(n>>>16)];
+ let offset=0;
+ function file(path,xml){
+ const name=enc.encode(path),data=enc.encode(xml);
+ let crc=-1;
+ for(const b of data){crc^=b;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+ const meta=[20,0,0,0,0,0,0,0,33,0,...dword(~crc),...dword(data.length),...dword(data.length),...word(name.length),0,0];
+ const head=new Uint8Array([80,75,3,4,...meta,...name]);
+ directory.push(new Uint8Array([80,75,1,2,20,0,...meta,...Array(10).fill(0),...dword(offset),...name]));
+ parts.push(head,data);offset+=head.length+data.length
+ }
+ const base='http://schemas.openxmlformats.org/',ns=base+'spreadsheetml/2006/main',rel=base+'officeDocument/2006/relationships',mime='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+ file('[Content_Types].xml','<Types xmlns="'+base+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/xl/workbook.xml" ContentType="'+mime+'sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="'+mime+'worksheet+xml"/></Types>');
+ function relationship(type,target){return '<Relationships xmlns="'+base+'package/2006/relationships"><Relationship Id="rId1" Type="'+rel+'/'+type+'" Target="'+target+'"/></Relationships>'}
+ file('_rels/.rels',relationship('officeDocument','xl/workbook.xml'));
+ file('xl/workbook.xml','<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets><sheet name="Pending activation" sheetId="1" r:id="rId1"/></sheets></workbook>');
+ file('xl/_rels/workbook.xml.rels',relationship('worksheet','worksheets/sheet1.xml'));
+ const data=[['Group','Team','Matric','Name','Registered email','Status'],...rows.map(r=>[r.team[0],r.team,r.m,r.name,r.email,r.linked||r.existing?'Check link':'Pending'])];
+ const xml=data.map(row=>'<row>'+row.map(v=>'<c t="inlineStr"><is><t>'+String(v??'').replace(/[\x00-\x1f]/g,' ').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</t></is></c>').join('')+'</row>').join('');
+ file('xl/worksheets/sheet1.xml','<worksheet xmlns="'+ns+'"><cols><col min="1" max="3" width="14" customWidth="1"/><col min="4" max="5" width="44" customWidth="1"/><col min="6" max="6" width="18" customWidth="1"/></cols><sheetData>'+xml+'</sheetData><autoFilter ref="A1:F'+data.length+'"/></worksheet>');
+ const end=new Uint8Array([80,75,5,6,0,0,0,0,...word(directory.length),...word(directory.length),...dword(directory.reduce((n,d)=>n+d.length,0)),...dword(offset),0,0]);
+ return new Blob([...parts,...directory,end],{type:mime+'sheet'})
+}
 async function accountDesk(){
- const rows=await rest('rpc/a261_account_roster',{});active=null;dirty=false;
- box.innerHTML='<small>A261 · BPMNK2033</small><h1>Student accounts</h1><article><p id="counts"></p><p>Check the registered email against a trusted university record. Start with one student. Existing logins are skipped. No confirmation emails or marks are sent.</p><div class="line"><input id="findAccount" type="search" placeholder="Name, matric or email"><select id="sectionAccount"><option value="">Both groups</option><option>C</option><option>D</option></select></div><nav id="bulk"></nav><p id="progress" role="status"></p><div id="output"></div></article><div id="directory"></div>';
+ const rows=await rest('rpc/a261_activation_dashboard',{});active=null;dirty=false;
+ box.innerHTML='<small>A261 · BPMNK2033</small><h1>Account Activation Dashboard</h1><article><div class="scroll"><table><thead><tr><th>Group</th><th>Registered</th><th>Activated</th><th>Pending</th><th>Signed in</th><th>Awaiting first sign-in</th></tr></thead><tbody id="activity"></tbody></table></div><small>Activated means a confirmed account is linked. Awaiting first sign-in counts activated accounts only. Percentages use all registered students in each row.</small><div id="stamp"></div></article><article><p id="counts"></p><p>Check the registered email against a trusted university record. Start with one student. Existing logins are skipped. No confirmation emails or marks are sent.</p><div class="line"><input id="findAccount" type="search" placeholder="Name, matric or email"><select aria-label="Activation status" id="activityFilter"><option value="">All statuses</option><option value="pending">Pending activation</option><option value="active">Activated</option><option value="signed">Signed in</option><option value="waiting">Awaiting first sign-in</option></select><select aria-label="Group" id="sectionAccount"><option value="">Both groups</option><option>C</option><option>D</option></select></div><nav id="bulk"></nav><p id="progress" role="status"></p><div id="output"></div></article><div id="directory"></div>';
  const picked=new Set(),out=[],progress=$('progress'),table=$('directory'),panel=$('output'),actions=$('bulk');
  const locked=r=>r.linked||r.existing||r.state;
- const visible=()=>rows.filter(r=>r.team.startsWith($('sectionAccount').value)&&[r.name,r.m,r.email].join(' ').toLowerCase().includes($('findAccount').value.toLowerCase().trim()));
+ const clock=t=>new Date(t).toLocaleString('en-MY',{timeZone:'Asia/Kuala_Lumpur',dateStyle:'medium',timeStyle:'short'})+' MYT';
+ $('stamp').textContent='Loaded '+clock(Date.now())+' · Refresh for latest sign-ins';
+ function summary(){
+ const body=$('activity');body.replaceChildren();
+ for(const group of ['C','D','']){
+ const set=rows.filter(r=>r.team.startsWith(group)),n=set.length,a=set.filter(r=>r.active).length,s=set.filter(r=>r.last_login).length;
+ const rate=v=>n?v+' ('+(100*v/n).toFixed(1)+'%)':'0';
+ const tr=el('tr','');for(const v of [group||'Total',n,rate(a),n-a,rate(s),a-s])tr.append(el(group?'td':'th',v));body.append(tr)
+ }}
+ const matches=r=>({pending:!r.active,active:r.active,signed:!!r.last_login,waiting:r.active&&!r.last_login,'':true})[$('activityFilter').value];
+ const visible=()=>rows.filter(r=>matches(r)&&r.team.startsWith($('sectionAccount').value)&&[r.name,r.m,r.email].join(' ').toLowerCase().includes($('findAccount').value.toLowerCase().trim()));
  const start=btn('Create selected',()=>work(create),true);
+ const pending=()=>visible().filter(r=>!r.active);
+ const excel=btn('Export pending',()=>{
+ const list=pending();if(!list.length)return;
+ const url=URL.createObjectURL(pendingWorkbook(list)),a=el('a','');a.href=url;a.download='A261_pending_'+($('sectionAccount').value||'all')+'.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
+ });
  function count(){
- $('counts').textContent=rows.length+' students · '+rows.filter(r=>r.linked).length+' linked · '+picked.size+' selected';
+ $('counts').textContent=visible().length+' displayed · '+picked.size+' selected';
  start.disabled=!picked.size
  }
  function drawAccounts(){
- table.replaceChildren();count();
+ summary();table.replaceChildren();count();excel.disabled=!pending().length;excel.textContent='Export displayed pending to Excel ('+pending().length+')';
  for(const r of visible()){
  const line=el('article',''),label=el('label',''),cb=el('input','');
  cb.type='checkbox';cb.style.width='auto';cb.disabled=!!locked(r);cb.checked=picked.has(r);cb.onchange=()=>{if(cb.checked)picked.add(r);else picked.delete(r);count()};
  label.append(cb,document.createTextNode(' '+(rows.indexOf(r)+1)+' · '+r.team+' · '+r.m+' · '+r.name));
  line.append(label,el('div',r.email),el('strong',r.state||(r.linked?'Linked':r.existing?'Existing login · verify and link in course':'Available')));
+ line.append(el('div',r.active?'Activated · '+(r.last_login?'Last sign-in '+clock(r.last_login):'Awaiting first sign-in'):'Pending activation'));
  if(r.review)line.append(el('p','Check enrolment name · '+r.form_name));
  table.append(line)
  }}
  function filter(){picked.clear();drawAccounts()}
- $('findAccount').oninput=$('sectionAccount').onchange=filter;
- actions.append(start,btn('Select displayed without name flags',()=>{for(const r of visible())if(!locked(r)&&!r.review)picked.add(r);drawAccounts()}),btn('Clear',filter));
+ $('activityFilter').onchange=$('findAccount').oninput=$('sectionAccount').onchange=filter;
+ actions.append(excel,start,btn('Select displayed without name flags',()=>{for(const r of visible())if(!locked(r)&&!r.review)picked.add(r);drawAccounts()}),btn('Clear',filter));
  function download(){
  const csv=[['No','Team','Matric','Name','Email','Password','Status'],...out.map(([r,p])=>[rows.indexOf(r)+1,r.team,r.m,r.name,r.email,p,r.state])].map(row=>row.map(x=>'"'+String(x).replace(/^([=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n');
  const url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'})),a=el('a','');a.href=url;a.download='A261_PRIVATE_'+Date.now()+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
@@ -385,7 +426,7 @@ async function accountDesk(){
  try{state=(await api('/functions/v1/a261-create-student',{m:r.m,email:r.email,password,verified:true})).state}catch{}
  if(generation!==session)return;
  picked.delete(r);r.state=({linked:'Linked',skipped:'Existing · skipped',created:'Created · needs linking'})[state]||'Check Supabase before retry';
- if(state==='linked')r.linked=true;
+ if(state==='linked')r.active=r.linked=true;
  if(state!=='skipped')out.push([r,password]);
  if(!['linked','skipped'].includes(state))break
  }
@@ -399,6 +440,7 @@ async function accountDesk(){
 
 $('startup').hidden=true;$('loginButton').disabled=false;$('loginButton').textContent='Sign in';
 </script></html>
+
 
 
 
