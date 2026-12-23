@@ -1,12 +1,18 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://sxuuwxrbukqpolqvjusi.supabase.co; script-src 'sha256-GR4SHi4eaiMBx15HL+CYkFmD7gM11J3U6nizpvEceUo='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://sxuuwxrbukqpolqvjusi.supabase.co; script-src 'sha256-JnyZwZWrgORyGNku2lC2HgRy2qanXHHCqPoZdqmyxMs='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <title>Teaching dashboard | Carry marks</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#122948;font:15px/1.55 system-ui,sans-serif}header{background:#071b3c;color:white;border-bottom:4px solid #95cd48;padding:22px 5%}main{width:min(1180px,92%);margin:30px auto}nav,.row,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav,.row{justify-content:space-between}small{font-weight:700;color:#146580;letter-spacing:1px}header small{color:#b2e975}h1,h2,h3,p{margin:6px 0 15px}h1{font-size:clamp(24px,3vw,34px)}h2{font-size:21px}p,footer{color:#526780}button,input,select,textarea{font:inherit;padding:10px 13px;border:1px solid #c8d5e5;border-radius:8px;background:white;color:#12375f;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{background:#edf6ff}.primary{background:#006da6;color:white;border-color:transparent}.primary:hover{background:#065686}button:disabled{opacity:.48;cursor:default}article,.panel{background:#fff;border:1px solid #dee6ee;border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 5px 16px #152b4805}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin:16px 0}.grid article{margin:0;display:flex;flex-direction:column;align-items:start}.grid article .line{margin-top:auto}.tag{font-size:13px;color:#116356;background:#e1f6ef;padding:5px 10px;border-radius:6px}.muted{color:#5c6d82;background:#edf1f7}label{display:block;font-weight:600;margin:10px 0}label input,label textarea{display:block;margin-top:5px;width:100%;font-weight:400}#authBox{max-width:465px;margin:8vh auto;padding:32px}#msg{position:sticky;top:0;background:#fff0cb;color:#793c00;z-index:3}#msg:not(:empty){padding:12px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:11px 8px;border-bottom:1px solid #e7edf5}th{background:#edf3f8}input[type=number]{width:95px}.scroll{overflow:auto}details{margin:15px 0}summary{cursor:pointer;font-weight:650;color:#006da6}.component{margin:8px 0}.component input:first-child{flex:1}footer{margin:25px 0;font-size:13px}.row{border-bottom:1px solid #e3ebf2;padding:12px 0}[hidden]{display:none!important} @media print{header,button,details,footer,.noPrint,#msg,select,#q{display:none!important}main{width:100%;margin:0}.scroll{overflow:visible}article{padding:0;border:0}td,th{padding:4px}input{border:0;padding:0}tr{break-inside:avoid}}
 #desk article p{white-space:pre-line} #desk textarea{min-height:10rem}.student{overflow-wrap:anywhere}.student progress{width:100%;height:12px;accent-color:#08759b;display:block;margin:4px 0 15px}.student .summary{background:#092343;color:white;padding:18px;border-radius:12px;margin:18px 0}.summary small{color:#b2e975}.summary strong{font-size:24px}.student .copy{white-space:pre-wrap}.student .deduct{color:#923910}.student h3{margin-top:20px}.student .row strong{margin-left:auto}.student textarea{margin-bottom:10px}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:12px;margin:20px 0}
+.totals>div{border-radius:12px;padding:16px;background:#edf5fa;color:#123651;display:grid;gap:6px;align-content:start}
+.totals>div:first-child{background:#102b4a;color:white}.totals strong{font-size:clamp(21px,3vw,30px);line-height:1.25;color:inherit}.totals span:first-child{font-weight:650}.totals span:last-child{font-size:13px}
+.previewBtn{margin:5px 4px;font-size:13px}
+#studentPreview{width:min(950px,96vw);max-height:92vh;border:0;border-radius:14px;background:#f3f6fa;color:inherit;padding:0 18px 16px;overscroll-behavior:contain}
+#studentPreview::backdrop{background:#061b38a8}#studentPreview nav{position:sticky;top:0;padding:12px 0;background:#f3f6fa;z-index:2;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}#studentPreview p{white-space:pre-line}
 </style>
 <header><nav><div><small>UNIVERSITI UTARA MALAYSIA</small><div style="font-size:23px;font-weight:700">Carry Marks</div></div><div id="bar" class="line" hidden><button id="home">All subjects</button><button id="refresh">Refresh data</button><button id="logout">Sign out</button></div></nav></header>
-<main><div role="alert" id="msg"></div><article id="authBox"><small>LECTURER &amp; STUDENT ACCESS</small><h1>Sign in</h1><form id="auth"><label>Registered email<input id="mail" type="email" autocomplete="username" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" required></label><button id="loginButton" disabled class="primary">Loading sign-in…</button><p id="startup">If sign-in does not load, refresh this page.</p></form><p>Existing BIDA accounts work here. Use your carry marks password only.</p></article><div id="desk" hidden></div><footer>Private academic records · Automatic sign-out after 15 minutes of inactivity · CMS 1.5.1</footer></main><script>
+<main><div role="alert" id="msg"></div><article id="authBox"><small>LECTURER &amp; STUDENT ACCESS</small><h1>Sign in</h1><form id="auth"><label>Registered email<input id="mail" type="email" autocomplete="username" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" required></label><button id="loginButton" disabled class="primary">Loading sign-in…</button><p id="startup">If sign-in does not load, refresh this page.</p></form><p>Existing BIDA accounts work here. Use your carry marks password only.</p></article><div id="desk" hidden></div><footer>Private academic records · Automatic sign-out after 15 minutes of inactivity · CMS 1.6.0</footer></main><script>
 
 'use strict';
 
@@ -32,7 +38,7 @@ const legacy={id:'pilot',term:'A261',code:'BPMNK2033',title:'Business Intelligen
 const templates=[{code:'BPMNK3143',title:'Research Methodology',programme:'Undergraduate'},{title:'Strategic Management',programme:'Postgraduate'},{programme:'Executive Diploma in Business Management (EDBM)'}];
 let list=[],active=null,staff=false,term='',filter='Active',dirty=false,busy=false;
 const box=$('desk'),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),total=c=>Math.round(100*c.scheme.reduce((a,b)=>a+b.weight,0))/100,opts=a=>a.map(x=>'<option>'+esc(x)+'</option>').join(''),btn=(name,fn,primary=false)=>{let b=el('button',name);b.type='button';b.onclick=fn;if(primary)b.className='primary';return b}, rest=(path,...args)=>api('/rest/v1/'+path,...args);
-function clearSession(){generation++;clearTimeout(timer);token='';list=[];people=[];marks=[];active=null;term='';filter='Active';staff=dirty=false;box.replaceChildren();$('msg').textContent='';$('bar').hidden=box.hidden=true;$('authBox').hidden=false;$('auth').reset()}
+function clearSession(){$("studentPreview")?.remove();generation++;clearTimeout(timer);token='';list=[];people=[];marks=[];active=null;term='';filter='Active';staff=dirty=false;box.replaceChildren();$('msg').textContent='';$('bar').hidden=box.hidden=true;$('authBox').hidden=false;$('auth').reset()}
 function discard(){return !dirty||confirm('Leave this screen? Unsaved changes and any unsaved login passwords will be lost.')}
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}};
 async function work(fn){if(busy)return;busy=true;box.inert=true;$('bar').inert=true;$('msg').textContent='';try{await fn()}catch(e){$('msg').textContent=e.message}finally{busy=false;box.inert=false;$('bar').inert=false}}
@@ -131,7 +137,7 @@ function draw(){
  }
  content.hidden=false;toggle.textContent='Hide profile'
  }));
- details.append(toggle,content);name.append(details)
+ details.append(toggle,previewButton(p.matric),content);name.append(details)
  }
  if(p.review_note&&k==='0')name.append(el('strong',' • Review'));
  tr.insertCell().textContent=p.section;
@@ -241,28 +247,52 @@ function renderComments(p,text){
  else p.append(el('p',line))
  }
 }
+function previewButton(m){
+ const button=btn('View as Student',()=>work(async()=>{
+ if(!staff)return;
+ const data=await rest('rpc/a261_preview',{student_id:m});
+ if(!data)throw Error('No matching BIDA enrolment.');
+ const dialog=el('dialog','');dialog.id='studentPreview';dialog.setAttribute('aria-label','Student preview');
+ const bar=el('nav','');bar.append(el('strong','Lecturer preview · Read only'),btn('Close preview',()=>dialog.close(),true));
+ dialog.append(bar);
+ if(!data.linked)dialog.append(el('p','Account not linked yet. This shows the released results available once linked.'));
+ dialog.append(el('h1','My marks'));
+ renderBida(dialog,data.marks,data.feedback,true);
+ dialog.onclose=()=>dialog.remove();document.body.append(dialog);dialog.showModal()
+ }));
+ button.className='noPrint previewBtn';return button
+}
 async function myFeedback(row){
  let x;try{x=await fb('mine')}catch(e){if(!token)return;box.append(el('p','Project feedback unavailable. Refresh to retry.'))}
  if(!x&&!row.length)return;
- const card=el('article','');card.className='student';box.append(card);
+ renderBida(box,row,x,false)
+}
+function renderBida(target,row,x,preview){
+ const card=el('article','');card.className='student';target.append(card);
  card.append(el('small','A261 · BPMNK2033'),el('h2',legacy.title));
  if(x)card.append(el('strong',[x.name,x.matric&&'Matric '+x.matric].filter(Boolean).join(' · ')),el('p','Lecture group '+(x.section||'—')+' · Project team '+(x.team||'—')));
  const items=legacy.scheme.map(i=>[i.name,row.find(y=>y.component===i.key)?.mark,i.weight]);
  items.push(['Group project',x?.score,20]);
  const released=items.filter(i=>i[1]!=null),sum=released.reduce((s,i)=>s+Number(i[1]),0);
- const summary=el('div','');summary.className='summary row';
- summary.append(el('small',released.length===4?'Overall carry marks':'Carry marks so far · '+released.length+' of 4 released'),el('strong',released.length?sum.toFixed(2)+' / 60':'Pending · 60 marks'));
- card.append(summary);
- if(released.length<4)card.append(el('p','Only released marks are included. Pending assessments are still outstanding.'));
+ const maximum=released.reduce((n,i)=>n+Number(i[2]),0);
+ const summary=el('div','');summary.className='totals';
+ const metric=(label,value,detail)=>{
+ const block=el('div','');block.append(el('span',label),el('strong',value),el('span',detail));summary.append(block)
+ };
+ metric('Released marks',maximum?sum.toFixed(2)+' / '+maximum:'Pending',released.length+' of 4 carry assessments released');
+ metric('Achievement',maximum?(100*sum/maximum).toFixed(2)+'%':'—','Based on released marks only');
+ metric('Course points earned',maximum?sum.toFixed(2)+' / 100':'Pending','So far · final grade pending');
+ card.append(summary,el('p','Pending marks do not count as zero. The final project (40%) is separate and is not included here.'));
  for(const i of items)breakdown(card,...i);
  if(!x)return;
- const p=el('article','');p.className='student';box.append(p);
+ const p=el('article','');p.className='student';target.append(p);
  if(x.individual)renderComments(p,x.individual);
  else {rubricTitle(p,'Individual project rubric · Digital skills');digital.forEach((name,i)=>criterion(p,name,digitalWeights[i],0));p.append(el('p','Feedback pending.'))}
  const canRequest=v=>v?.redo_enabled===true&&v.status==='None'&&!!v.individual;
  if(['Pending','Approved','Declined'].includes(x.status)||canRequest(x)){
  p.append(el('h3','Individual project redo'));
  if(x.status!=='None')p.append(el('strong','Redo request · '+x.status),el('p',x.request),el('p',x.reply));
+ else if(preview&&canRequest(x))p.append(el('p','Request to Redo is available to this student.'));
  else if(canRequest(x)){
  let a=noteInput('','Explain what you would revise and why.',1000);
  p.append(el('label','Request an individual redo'),a,btn('Request to Redo',()=>work(async()=>{
@@ -278,7 +308,7 @@ async function myFeedback(row){
  rubricTitle(group,'Group project rubric · Numeracy skills · '+x.team);
  numeracy.forEach((name,i)=>criterion(group,'Part '+(i+1)+' · '+name,teamWeights[i],teamData.ratings[i]));
  const comment=el('p',teamData.note||'Feedback pending');comment.className='copy';
- group.append(el('h3','Group project feedback'),comment);box.append(group)
+ group.append(el('h3','Group project feedback'),comment);target.append(group)
 }
 async function feedbackDesk(mode='Individual',search=''){
  const d=await fb('list');dirty=false;active=null;
@@ -434,7 +464,7 @@ async function accountDesk(){
  line.append(el('div',r.active?'Activated · '+(r.last_login?'Last sign-in '+clock(r.last_login):'Awaiting first sign-in'):'Pending activation'));
  if(!r.active&&invites[r.m])line.append(el('div','Invitation · '+invites[r.m]));
  if(r.review)line.append(el('p','Check enrolment name · '+r.form_name));
- table.append(line)
+ line.append(previewButton(r.m));table.append(line)
  }}
  function filter(){picked.clear();drawAccounts()}
  $('activityFilter').onchange=$('findAccount').oninput=$('sectionAccount').onchange=filter;
