@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://sxuuwxrbukqpolqvjusi.supabase.co; script-src 'sha256-JnyZwZWrgORyGNku2lC2HgRy2qanXHHCqPoZdqmyxMs='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://sxuuwxrbukqpolqvjusi.supabase.co; script-src 'sha256-MyMyDHXxmlGXM6zxWt8F3CkHY4uu8bvKB0Tkgvb7uME='; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <title>Teaching dashboard | Carry marks</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#122948;font:15px/1.55 system-ui,sans-serif}header{background:#071b3c;color:white;border-bottom:4px solid #95cd48;padding:22px 5%}main{width:min(1180px,92%);margin:30px auto}nav,.row,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav,.row{justify-content:space-between}small{font-weight:700;color:#146580;letter-spacing:1px}header small{color:#b2e975}h1,h2,h3,p{margin:6px 0 15px}h1{font-size:clamp(24px,3vw,34px)}h2{font-size:21px}p,footer{color:#526780}button,input,select,textarea{font:inherit;padding:10px 13px;border:1px solid #c8d5e5;border-radius:8px;background:white;color:#12375f;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{background:#edf6ff}.primary{background:#006da6;color:white;border-color:transparent}.primary:hover{background:#065686}button:disabled{opacity:.48;cursor:default}article,.panel{background:#fff;border:1px solid #dee6ee;border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 5px 16px #152b4805}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin:16px 0}.grid article{margin:0;display:flex;flex-direction:column;align-items:start}.grid article .line{margin-top:auto}.tag{font-size:13px;color:#116356;background:#e1f6ef;padding:5px 10px;border-radius:6px}.muted{color:#5c6d82;background:#edf1f7}label{display:block;font-weight:600;margin:10px 0}label input,label textarea{display:block;margin-top:5px;width:100%;font-weight:400}#authBox{max-width:465px;margin:8vh auto;padding:32px}#msg{position:sticky;top:0;background:#fff0cb;color:#793c00;z-index:3}#msg:not(:empty){padding:12px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:11px 8px;border-bottom:1px solid #e7edf5}th{background:#edf3f8}input[type=number]{width:95px}.scroll{overflow:auto}details{margin:15px 0}summary{cursor:pointer;font-weight:650;color:#006da6}.component{margin:8px 0}.component input:first-child{flex:1}footer{margin:25px 0;font-size:13px}.row{border-bottom:1px solid #e3ebf2;padding:12px 0}[hidden]{display:none!important} @media print{header,button,details,footer,.noPrint,#msg,select,#q{display:none!important}main{width:100%;margin:0}.scroll{overflow:visible}article{padding:0;border:0}td,th{padding:4px}input{border:0;padding:0}tr{break-inside:avoid}}
@@ -12,7 +12,7 @@
 #studentPreview::backdrop{background:#061b38a8}#studentPreview nav{position:sticky;top:0;padding:12px 0;background:#f3f6fa;z-index:2;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}#studentPreview p{white-space:pre-line}
 </style>
 <header><nav><div><small>UNIVERSITI UTARA MALAYSIA</small><div style="font-size:23px;font-weight:700">Carry Marks</div></div><div id="bar" class="line" hidden><button id="home">All subjects</button><button id="refresh">Refresh data</button><button id="logout">Sign out</button></div></nav></header>
-<main><div role="alert" id="msg"></div><article id="authBox"><small>LECTURER &amp; STUDENT ACCESS</small><h1>Sign in</h1><form id="auth"><label>Registered email<input id="mail" type="email" autocomplete="username" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" required></label><button id="loginButton" disabled class="primary">Loading sign-in…</button><p id="startup">If sign-in does not load, refresh this page.</p></form><p>Existing BIDA accounts work here. Use your carry marks password only.</p></article><div id="desk" hidden></div><footer>Private academic records · Automatic sign-out after 15 minutes of inactivity · CMS 1.6.0</footer></main><script>
+<main><div role="alert" id="msg"></div><article id="authBox"><small>LECTURER &amp; STUDENT ACCESS</small><h1>Sign in</h1><form id="auth"><label>Registered email<input id="mail" type="email" autocomplete="username" required></label><label>Password<input id="pw" type="password" autocomplete="current-password" required></label><button id="loginButton" disabled class="primary">Loading sign-in…</button><p id="startup">If sign-in does not load, refresh this page.</p></form><p>Existing BIDA accounts work here. Use your carry marks password only.</p><button type="button" id="forgot">Forgot password?</button></article><article hidden id="recovery"><small>STUDENT ACCOUNT</small><h1>Reset your password</h1><form id="requestReset"><p>Enter the registered email for your activated student account.</p><label>Registered email<input id="resetEmail" type="email" autocomplete="email" required></label><button class="primary" id="sendReset">Send reset link</button></form><form hidden id="changeReset"><p>Choose a new CMS password with at least 12 characters and no more than 72 bytes.</p><label>New password<input required type="password" id="resetOne" autocomplete="new-password" minlength="12"></label><label>Confirm password<input required type="password" id="resetTwo" autocomplete="new-password"></label><button class="primary" id="saveReset">Save new password</button></form><p role="status" id="resetNote"></p><a href="/">Return to sign in</a></article><div id="desk" hidden></div><footer>Private academic records · Automatic sign-out after 15 minutes of inactivity · CMS 1.7.0</footer></main><script>
 
 'use strict';
 
@@ -513,6 +513,44 @@ if(/^#activate=[a-f0-9]{64}$/.test(location.hash)){
  msg.textContent=result.state==='retry'?'Try a different password. If this continues, contact your lecturer.':'Link expired, used or unavailable. Try signing in or ask your lecturer for help.'
  }catch{msg.textContent='Could not confirm activation. Try signing in or contact your lecturer.'}
  $('activateBtn').disabled=false
+ }
+}
+{
+ const recovery=$('recovery');
+ const showRecovery=()=>{$('authBox').hidden=true;recovery.hidden=false;$('msg').textContent=''};
+ $('forgot').onclick=()=>{showRecovery();$('resetEmail').value=$('mail').value;$('resetEmail').focus()};
+ $('requestReset').onsubmit=async e=>{
+ e.preventDefault();$('sendReset').disabled=true;
+ try{await api('/functions/v1/cms-recovery',{email:$('resetEmail').value.trim()});
+ $('resetNote').textContent='If this email belongs to an activated student account, check your inbox and spam folder for the reset link. Please wait 10 minutes before requesting another.'}
+ catch{$('resetNote').textContent='Unable to request a link. Please try again later.'}
+ finally{$('sendReset').disabled=false}
+ };
+ if(location.hash.startsWith('#recover=')){
+ const hash=new URLSearchParams(location.hash.slice(1)).get('recover');
+ history.replaceState(null,'',location.pathname+location.search);
+ showRecovery();$('requestReset').hidden=true;$('changeReset').hidden=false;
+ let session='';
+ $('changeReset').onsubmit=async e=>{
+ e.preventDefault();
+ const password=$('resetOne').value,note=$('resetNote');
+ if(password.length<12||new TextEncoder().encode(password).length>72||password!==$('resetTwo').value){note.textContent='Use 12 or more characters, up to 72 bytes, and enter the same password twice.';return}
+ $('saveReset').disabled=true;note.textContent='Saving…';
+ const authFetch=(path,method,data)=>fetch(base+'/auth/v1/'+path,{method,credentials:'omit',redirect:'error',cache:'no-store',headers:{apikey:key,'Content-Type':'application/json',...(session?{Authorization:'Bearer '+session}:{})},body:JSON.stringify(data)});
+ try{
+ if(!session){
+ const check=await authFetch('verify','POST',{type:'recovery',token_hash:hash});
+ if(!check.ok)throw Error();
+ session=(await check.json()).access_token;if(!session)throw Error()
+ }
+ const saved=await authFetch('user','PUT',{password});
+ if(!saved.ok){if(saved.status===401||saved.status===403)session='';throw Error()}
+ await authFetch('logout?scope=global','POST',{}).catch(()=>{});
+ session='';$('changeReset').reset();recovery.hidden=true;$('authBox').hidden=false;$('auth').reset();
+ $('msg').textContent='Password updated. Sign in with your registered email and new password.'
+ }catch{note.textContent=session?'Password could not be saved. Try a different new password.':'This link may have expired or been used. Return to sign in and choose Forgot password again.'}
+ finally{$('saveReset').disabled=false}
+ };
  }
 }
 $('startup').hidden=true;$('loginButton').disabled=false;$('loginButton').textContent='Sign in';
